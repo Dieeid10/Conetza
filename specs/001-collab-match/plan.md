@@ -33,15 +33,18 @@
 - Supabase da Postgres con pgvector administrado; en la Fase 2 suma Auth, Realtime y Storage sin cambiar de base.
 - El frontend no habla con Twitch: todo pasa por el índice propio.
 
-## 2. Estructura del repo
+## 2. Estructura de los repos
+
+Cuatro repos de GitHub (ver D15). Localmente, los de código se clonan dentro de `conetza/`:
 
 ```
-conetza/
+conetza/                           # Dieeid10/Conetza: specs y marca
 ├── CLAUDE.md
+├── docs/brand/                    # guía de estilo
 ├── specs/001-collab-match/        # spec · plan · tasks
-├── web/                           # Next.js
+├── web/                           # Dieeid10/conetza-web: Next.js
 │   └── src/{app,components,server/services,lib/supabase}
-├── pipeline/                      # Python (uv, ruff, mypy, pytest)
+├── pipeline/                      # Dieeid10/conetza-search: Python (uv, ruff, mypy, pytest)
 │   ├── conetza_pipeline/
 │   │   ├── twitch/                # cliente Helix + rate limiter
 │   │   ├── ingest/                # streams, enriquecimiento, normalización
@@ -49,7 +52,7 @@ conetza/
 │   │   ├── retention/             # borrado 24 h
 │   │   └── api.py                 # FastAPI: /embed, /health
 │   └── tests/
-└── supabase/{migrations,seed.sql,tests,config.toml}
+└── supabase/                      # Dieeid10/conetza-supabase: {migrations,seed.sql,tests,config.jsonc} + CLI npm
 ```
 
 ## 3. Modelo de datos — Fase 1
@@ -205,6 +208,9 @@ Se mantiene el diseño anterior:
 | D10 | Modelo preentrenado, sin entrenamiento propio | Entrenar o hacer fine-tuning | No hay datos etiquetados; el modelo multilingüe ya entiende español. Fine-tuning solo si los clics muestran que hace falta |
 | D11 | pgvector en Supabase | ChromaDB | Un solo lugar para vectores, filtros SQL y borrado de 24 h; sin sincronizar dos bases |
 | D12 | Plan B por texto completo en Postgres | Sitio caído si cae el homelab | El buscador sigue útil aunque el servicio de embeddings no responda |
+| D13 | CLI de Supabase como devDependency npm (`npx supabase`); desde D15, en el repo `conetza-supabase` | Instalación global | Misma versión fijada en local y en CI; la config queda en `supabase/config.jsonc`, el formato que genera la CLI 3.x (antes `config.toml`) |
+| D14 | Python fijado con `requires-python = "==3.12.*"` en `pipeline/pyproject.toml` | `.python-version` | Un solo lugar versionado para la versión de Python; uv la respeta al crear el entorno |
+| D15 | Un repo por solución (`conetza-web`, `conetza-search`, `conetza-supabase`) + `Conetza` para specs y marca; localmente, los de código se clonan dentro de `conetza/` | Monorepo | Cada solución con su propio CI, historial y despliegue; las specs quedan en un solo lugar para las implementaciones futuras. `conetza-supabase` se clona en una carpeta `supabase/` porque la CLI busca `supabase/config.jsonc` subiendo desde el directorio actual (en CI: `actions/checkout` con `path: supabase`) |
 
 ## 13. Variables de entorno
 

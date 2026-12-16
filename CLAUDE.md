@@ -1,6 +1,6 @@
 # Conetza — reglas del proyecto
 
-Conetza conecta personas con creadores de contenido: viewers que buscan qué ver o aprender (buscador público con IA) y creadores que se conectan entre sí (red de creadores). Este archivo dice cómo trabajar en este repo.
+Conetza conecta personas con creadores de contenido: viewers que buscan qué ver o aprender (buscador público con IA) y creadores que se conectan entre sí (red de creadores). Este archivo dice cómo trabajar en este repo (specs) y en los tres repos de código que se clonan dentro de él.
 
 ## Antes de cada tarea
 
@@ -15,25 +15,41 @@ Conetza conecta personas con creadores de contenido: viewers que buscan qué ver
 - Linters y tipos sin errores: `eslint` y `tsc` en `web/`; `ruff` y `mypy` en `pipeline/`.
 - Marcá la tarea con `[x]` en `tasks.md` en el mismo cambio.
 - Si cambiaste una decisión técnica, registrala en `plan.md` §12.
-- Una tarea = un branch y un PR, con un mensaje que diga qué tarea cierra (ej. `T-012: cliente de Twitch`).
+- Una tarea = un branch y un PR **en el repo de código que toca**, con un mensaje que diga qué tarea cierra
+  (ej. `T-012: cliente de Twitch`). El `[x]` de `tasks.md` va en un commit de este repo (Conetza).
 
 ## Estructura
 
+Cuatro repos de GitHub. Este (Conetza) tiene las specs y la marca; cada carpeta de código es un repo
+propio, clonado adentro e ignorado por el `.gitignore` de este repo. Cada git se maneja por separado
+(`git -C web …`, `git -C pipeline …`).
+
 ```
-web/        Next.js (App Router, TypeScript, Tailwind)
-pipeline/   Python: ingesta de Twitch, embeddings, retención 24 h, FastAPI /embed
-supabase/   migraciones, seed.sql, tests pgTAP, config.toml
-specs/      spec, plan y tareas
+conetza/        → Dieeid10/Conetza           specs, CLAUDE.md, docs/brand/
+├── web/        → Dieeid10/conetza-web       Next.js (App Router, TypeScript, Tailwind)
+├── pipeline/   → Dieeid10/conetza-search    Python: ingesta de Twitch, embeddings, retención 24 h, FastAPI /embed
+└── supabase/   → Dieeid10/conetza-supabase  migraciones, seed.sql, tests pgTAP, config.jsonc
+```
+
+Para armarlo en otra máquina:
+
+```bash
+git clone git@github.com:Dieeid10/Conetza.git conetza && cd conetza
+git clone git@github.com:Dieeid10/conetza-web.git web
+git clone git@github.com:Dieeid10/conetza-search.git pipeline
+git clone git@github.com:Dieeid10/conetza-supabase.git supabase   # la carpeta tiene que llamarse supabase/
 ```
 
 ## Comandos
 
 ```bash
-supabase start                 # base local
-supabase db reset              # recrea el esquema y corre seed.sql
-supabase test db               # tests pgTAP
+cd supabase && npm install     # instala la CLI de Supabase (devDependency)
+cd supabase && npx supabase start      # base local
+cd supabase && npx supabase db reset   # recrea el esquema y corre seed.sql
+cd supabase && npx supabase test db    # tests pgTAP
 cd web && npm run dev          # web en local
 cd web && npm test             # vitest
+cd web && npm run lint && npm run typecheck
 cd pipeline && uv run pytest   # tests del pipeline
 cd pipeline && uv run ruff check . && uv run mypy .
 ```
@@ -42,7 +58,7 @@ cd pipeline && uv run ruff check . && uv run mypy .
 
 - **Esquema de base:** solo se cambia con una migración nueva en `supabase/migrations/`, nunca desde el dashboard, y con tests pgTAP de sus permisos.
 - **Seguridad:** toda regla de negocio se hace cumplir en la base (RLS y funciones SQL), no solo en el frontend.
-- **Secretos:** nunca en el código ni en commits. Van en `.env` (ignorado por git) y se documentan en `.env.example`. La service key de Supabase y las credenciales de Twitch nunca llegan al navegador.
+- **Secretos:** nunca en el código ni en commits. Van en `.env` (ignorado por git) y se documentan en el `.env.example` de cada repo de código. La service key de Supabase y las credenciales de Twitch nunca llegan al navegador.
 - **Twitch:** nunca llamar a la API real en tests (usar respuestas grabadas). Los datos de canales no registrados se guardan como máximo 24 horas (RN-01). Respetar los límites de uso de la API.
 - **Contenido adulto:** oculto por defecto en todo lo público.
 - **Ranking:** el buscador nunca ordena por viewers de mayor a menor (RN-02).
@@ -51,5 +67,5 @@ cd pipeline && uv run ruff check . && uv run mypy .
 
 - Interfaz en español rioplatense con voseo ("Buscá", "Descubrí", "Sumate").
 - Nunca "chico", "pequeño" ni "bajo rendimiento" para referirse a un canal: decir "de nicho" o "recién empieza su camino" (RN-13).
-- Colores, tipografía, espaciado y componentes salen de la guía de estilo de Conetza (tokens: `bg`, `surface`, `ink`, `coral`, `amber`, `teal`, etc.). Tema oscuro por defecto. No inventar colores nuevos.
+- Colores, tipografía, espaciado y componentes salen de la guía de estilo de Conetza, en `docs/brand/` (tokens: `bg`, `surface`, `ink`, `coral`, `amber`, `teal`, etc.). Tema oscuro por defecto. No inventar colores nuevos.
 - Código y nombres técnicos en inglés; textos de la interfaz en español.

@@ -21,7 +21,7 @@
 
 ## Fase 1 — Buscador público
 
-- [ ] **T-010 · Repo, CI y CLAUDE.md** — estructura de `plan.md §2`; CI con lint, tipos, pgTAP, pytest y vitest.
+- [x] **T-010 · Repo, CI y CLAUDE.md** — estructura de `plan.md §2`; CI con lint, tipos, pgTAP, pytest y vitest.
   ✅ `supabase start`, `npm run dev` y `uv run pytest` funcionan en local.
 - [ ] **T-011 · Esquema del índice** — migración con las tablas de `plan.md §3`, pgvector, índice HNSW; seed de `settings`.
   ✅ El rol anónimo no puede leer las tablas directamente (pgTAP).
