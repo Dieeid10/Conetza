@@ -81,7 +81,7 @@ Como visitante quiero saber qué se hace con mis datos antes de anotarme.
   - qué datos se piden (email, rol y usuario de Twitch opcional) y que se guarda el motivo de la inscripción;
   - que Conetza es solo para mayores de 18 y que, si se detecta un menor, se borran sus datos;
   - que se registran eventos anónimos de uso (visitas, búsquedas con el texto buscado, clics y la red de origen), sin IP ni cookies;
-  - que la IP se usa solo de forma temporal para frenar abusos y no se guarda;
+  - que la IP se usa solo de forma temporal para frenar abusos y que Conetza no la guarda; el proveedor de hosting (Vercel) la registra en sus registros técnicos por el tiempo que indica la política;
   - para qué se usan los datos (avisar del lanzamiento y medir el interés);
   - dónde se guardan (Supabase);
   - que no se venden ni se comparten con terceros;
@@ -271,7 +271,7 @@ Como responsable de Conetza quiero saber cuántas visitas, búsquedas y clics ha
 - **NFR-1 · Mobile first:** todas las pantallas se diseñan primero para celular y DEBEN funcionar sin scroll horizontal desde 320 px de ancho; en escritorio se adaptan.
 - **NFR-2 · Rendimiento:** la landing DEBE tener un LCP de 2,5 s o menos en Lighthouse móvil (4G simulado).
 - **NFR-3 · Accesibilidad:** contraste WCAG 2.1 AA, todo operable con teclado, el swipe con alternativa por botones y textos alternativos en las imágenes.
-- **NFR-4 · Privacidad:** sin cookies de terceros, rastreadores externos ni servicios externos de antispam; la IP nunca se guarda (salvo el uso temporal de AC-2.12).
+- **NFR-4 · Privacidad:** sin cookies de terceros, rastreadores externos ni servicios externos de antispam; Conetza nunca guarda la IP (salvo el uso temporal de AC-2.12); los registros técnicos del hosting se informan en la política (AC-3.2).
 - **NFR-5 · Seguridad:** las reglas de quién puede leer o escribir inscripciones y eventos se cumplen aunque se acceda a los datos sin pasar por la interfaz; ninguna clave privada llega al navegador.
 - **NFR-6 · Marca:** colores, tipografía y componentes salen de la guía de estilo de `docs/brand/`, con tema oscuro por defecto.
 - **NFR-7 · Datos de ejemplo:**

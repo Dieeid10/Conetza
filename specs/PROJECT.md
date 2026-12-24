@@ -148,6 +148,7 @@ ingestion_runs (id, started_at, finished_at, streams, new_channels, embeddings, 
 settings (key, value jsonb)  -- new_streamer_max_viewers=10, max_followers=500, max_account_age_days=365, min_followers_creator=50
 waitlist (id, email, role, twitch_login, reason, consent_at, policy_version, created_at)  -- reason: lista_espera | reclamar_canal; detalle en 1-landing-demo
 events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificadores)
+rate_limit_hits (bucket, ip_hash, hit_at)    -- límites por IP (lista de espera y eventos); se purga a los 10 minutos
 ```
 
 Índices: HNSW sobre `channels.embedding` (`vector_cosine_ops`), `live_streams(channel_id)`, `live_streams(game_id)`, `channels(last_seen_at)`.
@@ -164,8 +165,8 @@ events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificado
 ## Seguridad de la Fase 1
 
 - La service key de Supabase y las credenciales de Twitch viven solo en el pipeline y en el servidor de Next.
-- Las tablas de la Fase 1 son de solo lectura para el rol anónimo, y únicamente a través de las funciones RPC. Excepción: `waitlist` y `events` aceptan solo agregar filas (nunca leer, modificar ni borrar).
-- La IP no se guarda. Solo el límite de inscripciones la usa como hash con una sal que rota cada día, y la descarta a los 10 minutos (`1-landing-demo`).
+- Las tablas de la Fase 1 son de solo lectura para el rol anónimo, y únicamente a través de las funciones RPC. `waitlist`, `events` y `rate_limit_hits` no tienen ningún permiso para `anon` ni `authenticated`: se escriben solo con `join_waitlist` y `log_event`, ejecutables por `service_role` desde el servidor de Next (D16).
+- La IP no se guarda. Solo los límites de la lista de espera y de los eventos la usan como hash con una clave que rota cada día, y la descartan a los 10 minutos (`1-landing-demo`). La lee una sola función del servidor, desde el header de `CLIENT_IP_HEADER` (D17).
 - Rate limit de 30 búsquedas por minuto por IP (tabla de contadores en Postgres o middleware), para cuidar el servicio de embeddings.
 - Los eventos son anónimos: sin IP ni identificadores persistentes.
 
@@ -206,8 +207,10 @@ Nunca llamar a Twitch en CI.
 
 | Etapa | Supabase | Front | Pipeline | Total aprox. |
 |---|---|---|---|---|
-| Desarrollo y Fase 0 | Free | Plan gratuito | Homelab | USD 0 + dominio |
-| Fase 1 lanzada | Free mientras haya tráfico diario; Pro (USD 25) si crece | Plan gratuito (revisar términos si hay ingresos) | Homelab o VPS USD 5 | USD 0–30/mes |
+| Desarrollo y Fase 0 | Free | Vercel Hobby | Homelab | USD 0 + dominio |
+| Fase 1 lanzada | Free mientras haya tráfico diario; Pro (USD 25) si crece | Vercel Hobby mientras no haya ingresos | Homelab o VPS USD 5 | USD 0–30/mes |
+
+**Vercel Hobby es solo para uso personal o no comercial** (Términos de Vercel, sección 4, "Hobby Plan", revisados el 2026-12-24), y Vercel puede dar de baja un proyecto Hobby sin aviso. La landing y la demo, sin cobros ni publicidad, entran en ese uso. **Al monetizar** (perfil destacado, tienda de widgets, acceso para marcas) hay que revisar el plan: pasar a Vercel Pro (USD 20 por usuario y por mes) o mover la web al servidor propio (D17).
 
 ## Decisiones (ADR)
 
@@ -228,13 +231,17 @@ Nunca llamar a Twitch en CI.
 | D13 | CLI de Supabase como devDependency npm (`npx supabase`); desde D15, en el repo `conetza-supabase` | Instalación global | Misma versión fijada en local y en CI; la config queda en `supabase/config.jsonc`, el formato que genera la CLI 3.x (antes `config.toml`) |
 | D14 | Python fijado con `requires-python = "==3.12.*"` en `pipeline/pyproject.toml` | `.python-version` | Un solo lugar versionado para la versión de Python; uv la respeta al crear el entorno |
 | D15 | Un repo por solución (`conetza-web`, `conetza-search`, `conetza-supabase`) + `Conetza` para specs y marca; localmente, los de código se clonan dentro de `conetza/` | Monorepo | Cada solución con su propio CI, historial y despliegue; las specs quedan en un solo lugar para las implementaciones futuras. `conetza-supabase` se clona en una carpeta `supabase/` porque la CLI busca `supabase/config.jsonc` subiendo desde el directorio actual (en CI: `actions/checkout` con `path: supabase`) |
+| D16 | Lista de espera por Server Action y eventos por Route Handler de Next, con la service key | Funciones SQL llamadas desde el navegador con la anon key | La IP para los límites sale del hosting y nadie puede llamar a las funciones salteándolos; las reglas siguen en la base (`1-landing-demo`) |
+| D17 | Web en Vercel desde la Fase 0 (entrega 1 de `1-landing-demo`), solo para la demo; puede pasar al servidor propio más adelante | Elegir el hosting en T-024 | La landing se publica antes del lanzamiento de la Fase 1 y el límite por IP necesita un header de IP confiable desde el principio. El header es configurable (`CLIENT_IP_HEADER`): `x-forwarded-for` en Vercel, `cf-connecting-ip` en el homelab con Cloudflare Tunnel |
 
 ## Variables de entorno
 
 ```
 # web
-NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
+NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY   # la anon key queda para la Fase 1; el servidor reusa la URL
 EMBEDDINGS_SERVICE_URL, EMBEDDINGS_SERVICE_TOKEN
+SUPABASE_SERVICE_ROLE_KEY, IP_HASH_SECRET                  # solo servidor (1-landing-demo)
+DISCORD_INVITE_URL, CLIENT_IP_HEADER                       # solo servidor; opcionales (CLIENT_IP_HEADER: x-forwarded-for por defecto)
 # pipeline
 SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET
