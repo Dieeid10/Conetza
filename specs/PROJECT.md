@@ -1,11 +1,77 @@
-# Plan técnico 001 — Conetza
+# Conetza
 
-> Define **cómo** se implementa `spec.md`. Cada decisión tiene su porqué para que el agente no la "mejore" sin consultar. Si cambiás una decisión, registrala en §12.
-> **v0.3 (2026-12-11):** la Fase 1 es el buscador público. Se suma el pipeline de ingesta de Twitch y la regla de caché de 24 h. La Fase 2 (lado creador) mantiene el diseño Supabase + Next.js.
+> Producto y arquitectura de Conetza: la base común de todas las features.
+> Cada feature vive en `specs/features/<ID>-<slug>/` (requirements → design → tasks). El detalle formal (RF/RN/RNF) está en el SRS.
+> Regla para el agente: si una tarea contradice los requirements de su feature o este documento, mandan ellos. Si algo es ambiguo, preguntar antes de implementar.
+> **Origen:** `spec.md` v0.3 y `plan.md` v0.3 (2026-12-11), repartidos entre este documento y la feature `conetza-mvp`.
+> **Cambio v0.3:** el MVP pasa a ser el **buscador público con IA** (Fase 1). El lado de collabs entre creadores pasa a la Fase 2.
 
 ---
 
-## 1. Arquitectura
+## Visión
+
+**Conetza conecta personas con creadores de contenido:** viewers que buscan qué ver o aprender, y creadores que buscan a otros creadores para hacer collabs, amistades o compartir experiencias. Del lado creador, Conetza es una **red social de creadores**: un lugar para apoyarse mutuamente, hacerse amigos, compartir el camino y unir comunidades hoy fragmentadas, como la comunidad VTuber hispana. También es donde se encuentran artistas 2D/3D, riggers, animadores y creadores de widgets y alertas. Los dos lados tienen el mismo peso; la Fase 1 empieza por el buscador solo porque funciona sin usuarios registrados.
+
+## Problema
+
+- **Invisibilidad:** las plataformas de streaming ordenan los canales por cantidad de viewers. Los creadores de nicho o que recién empiezan quedan enterrados aunque su contenido sea bueno, y los viewers nunca los encuentran. Pocos viewers no significan mal contenido: significan contenido para un público más específico.
+- **Comunidades fragmentadas:** la comunidad VTuber hispana está dispersa en servidores de Discord, hilos de X y grupos sin conexión entre sí. Encontrar un artista, un rigger o alguien que haga alertas depende del boca a boca.
+- **Búsqueda pobre:** no se puede buscar por intención ("quiero aprender carpintería"), solo por nombre de canal o categoría.
+- **Soledad del creador:** muchos creadores son introvertidos y no tienen dónde encontrar a otros creadores con interés mutuo, ya sea para hacer collabs, hacerse amigos o compartir experiencias (cómo crecer, qué equipo usar, cómo sobrellevar un mal día de stream).
+
+## Solución en dos productos que se alimentan entre sí
+
+| | Fase 1 — Buscador público (MVP) | Fase 2 — Red de creadores |
+|---|---|---|
+| Para quién | Viewers (sin cuenta) | Creadores verificados |
+| Qué hace | Encuentra streams en vivo por descripción, sin sesgo por popularidad, y muestra nuevos streamers | Perfiles con roles, comunidades, muro para compartir el camino, Descubrir y match, chat con rompehielos, búsqueda de creadores y servicios creativos |
+| De dónde salen los datos | API de Twitch (funciona con cero usuarios) | Usuarios registrados |
+
+El buscador resuelve el arranque en frío (sirve desde el día uno) y lleva creadores hacia el lado de collabs con "Reclamá tu canal".
+
+## Objetivos del proyecto
+
+1. **Negocio:** validar un producto que se sostenga solo, sin deudas.
+2. **Portfolio:** un pipeline de datos real (ingesta, normalización, embeddings, búsqueda semántica) más una app desplegada con usuarios.
+
+## Usuarios y nicho
+
+**Nicho de lanzamiento:** streams de Twitch en español, con foco en streamers que recién empiezan o hacen contenido de nicho, y en la comunidad VTuber hispana.
+
+| Persona | Qué busca |
+|---|---|
+| **Viewer curioso** | Algo para ver o aprender ahora ("tutorial de dibujo digital", "alguien jugando terror que charle tranqui") |
+| **Viewer que apoya a quien empieza** | Descubrir streamers que recién empiezan su camino |
+| **Streamer que recién empieza o de nicho** | Que lo encuentren; conocer a otros creadores para collabs, amistad o compartir experiencia |
+| **VTuber** | Una comunidad hispana unida: amigos, collabs y gente que entiende su camino |
+| **Artista o creador de servicios** (2D/3D, rigger, animador, widgets y alertas, editor) | Mostrar su portfolio y que lo encuentren los creadores que necesitan su trabajo |
+
+## Fases
+
+| Fase | Incluye | Umbral para avanzar |
+|---|---|---|
+| **0 — Validación (2 semanas)** | Landing con demo del buscador, lista de espera de creadores, Discord "Buscá tu collab", difusión en X | 100 inscriptos |
+| **1 — Buscador público (MVP)** | Búsqueda semántica de streams en vivo de Twitch en español, filtros, sección Nuevos streamers, páginas por categoría (SEO), Reclamá tu canal, métricas | Métricas de éxito de `conetza-mvp` |
+| **2 — Red de creadores** | Login Twitch/YouTube con mínimo de seguidores, perfil con roles y portfolio, comunidades, muro y "Mi camino", Descubrir, match, chat, búsqueda de creadores y servicios creativos, moderación | — |
+| **3 — Expansión** | Cuentas de viewer (seguir, alertas), YouTube y Kick en vivo, otros rubros, monetización | — |
+
+## Reglas clave
+
+- **Regla de 24 horas de Twitch:** los datos de canales no registrados (y sus embeddings) se guardan solo como caché de hasta 24 h, sin compartirlos con terceros. Los canales registrados que autorizaron se guardan de forma persistente.
+- **Lenguaje:** nunca "chico", "pequeño" ni "bajo rendimiento". Se dice "de nicho" o "recién empieza su camino".
+- El mínimo de seguidores aplica solo a los roles con canal (streamer, VTuber); los roles creativos se verifican con portfolio y revisión manual; el buscador y Nuevos streamers incluyen canales de cualquier tamaño.
+- Contenido adulto oculto por defecto en lo público.
+- Límite de 30 búsquedas por minuto por IP.
+
+## Monetización prevista (no en el MVP)
+
+Perfil destacado para creadores registrados, tienda de widgets para streamers, acceso para marcas que buscan creadores de nicho; comisión opcional por encargos a artistas (a evaluar).
+
+---
+
+# Diseño técnico común
+
+## Arquitectura
 
 ```
                          ┌──────────────────────────────────────────┐
@@ -33,7 +99,7 @@
 - Supabase da Postgres con pgvector administrado; en la Fase 2 suma Auth, Realtime y Storage sin cambiar de base.
 - El frontend no habla con Twitch: todo pasa por el índice propio.
 
-## 2. Estructura de los repos
+## Estructura de los repos
 
 Cuatro repos de GitHub (ver D15). Localmente, los de código se clonan dentro de `conetza/`:
 
@@ -41,7 +107,7 @@ Cuatro repos de GitHub (ver D15). Localmente, los de código se clonan dentro de
 conetza/                           # Dieeid10/Conetza: specs y marca
 ├── CLAUDE.md
 ├── docs/brand/                    # guía de estilo
-├── specs/001-collab-match/        # spec · plan · tasks
+├── specs/                         # PROJECT.md + features/<ID>-<slug>/
 ├── web/                           # Dieeid10/conetza-web: Next.js
 │   └── src/{app,components,server/services,lib/supabase}
 ├── pipeline/                      # Dieeid10/conetza-search: Python (uv, ruff, mypy, pytest)
@@ -55,7 +121,7 @@ conetza/                           # Dieeid10/Conetza: specs y marca
 └── supabase/                      # Dieeid10/conetza-supabase: {migrations,seed.sql,tests,config.jsonc} + CLI npm
 ```
 
-## 3. Modelo de datos — Fase 1
+## Modelo de datos — Fase 1
 
 ```
 channels                              -- un canal de Twitch visto en la ingesta
@@ -79,77 +145,23 @@ events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificado
 
 Índices: HNSW sobre `channels.embedding` (`vector_cosine_ops`), `live_streams(channel_id)`, `live_streams(game_id)`, `channels(last_seen_at)`.
 
-**Fase 2:** se suman `profiles`, `linked_accounts`, `categories`, `swipes`, `matches`, `messages`, `posts`, `blocks` y `reports`, con el diseño de RLS de §9.
+**Fase 2:** se suman `profiles`, `linked_accounts`, `categories`, `swipes`, `matches`, `messages`, `posts`, `blocks` y `reports`, con el diseño de RLS de la Fase 2 (`design.md` de `conetza-mvp`).
 
-## 4. Pipeline de ingesta
+## Cumplimiento con Twitch
 
-**Corrida cada 2 minutos:**
-```
-1. GET /helix/streams?language=es&first=100   (paginado hasta el final)
-   → upsert live_streams de esta corrida; borrar los que ya no están (terminaron)
-   → upsert channels.last_seen_at
-2. Canales nuevos o sin datos en el caché:
-   GET /helix/users?id=…  (lotes de 100) → description, avatar, created_at
-3. Seguidores: GET /helix/channels/followers?broadcaster_id=… (solo `total`, token de aplicación)
-   → 1 llamada por canal, como máximo 1 vez cada 24 h por canal
-   → cola priorizada: primero los canales que recién empiezan (los de Nuevos streamers)
-4. Marcar para reembedding los canales cuyo texto cambió (hash de título+categoría+tags+bio)
-5. Registrar la corrida en ingestion_runs
-```
-
-**Presupuesto de API:** el token de aplicación tiene un balde de 800 puntos por minuto (1 punto por llamada por defecto). Con unos pocos miles de streams en español: ~50 páginas de streams + ~50 lotes de usuarios por corrida, y los seguidores repartidos en el tiempo. Un rate limiter (token bucket) lee los headers `Ratelimit-Remaining` y `Ratelimit-Reset`, y ante un 429 espera con backoff exponencial.
-
-**Worker de embeddings:** toma los canales marcados, arma el texto `"{título} | {categoría} | {tags} | {bio}"`, genera el vector con `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensiones, CPU) y lo guarda.
-
-**Retención (RN-01):** un job horario borra los canales con `is_registered = false` y `last_seen_at` de hace más de 24 h, junto con sus streams y embeddings. Un canal que sigue transmitiendo se refresca en cada corrida, así que su caché nunca pasa de 24 h. Los canales registrados (Fase 2) no se borran.
-
-## 5. Búsqueda
-
-**Consulta:** `/api/search` (Next, server) → rate limit por IP → `POST /embed` del pipeline → `rpc('search_streams', {embedding, filtros})`.
-
-**Score (RN-02):**
-```
-score = similitud_coseno(consulta, canal)
-      + 0.15 × (1 − min(viewers, 500) / 500)     ← impulso inverso al tamaño
-      + 0.05 × is_registered                      ← impulso por creador registrado (Fase 2)
-filtros: en vivo (default), game_id, rango de viewers, rango de seguidores
-excluir: is_mature (salvo que se active), hidden_at no nulo
-umbral mínimo de similitud para no devolver ruido
-```
-Los pesos van en `settings` para ajustarlos con datos reales.
-
-**Sin resultados en vivo:** búsqueda sobre canales offline del caché (vistos en las últimas 24 h) + sugerencias de categorías cercanas.
-
-**Nuevos streamers:** `rpc('new_streamers', {categoria?, embedding?})` filtra por los umbrales de `settings` y ordena con `random() ^ (1 / peso)` (muestreo ponderado) para rotar la exposición.
-
-**SEO:** páginas `/categoria/[slug]` renderizadas en el servidor y revalidadas cada 2 minutos.
-
-### 5.1 Plan B: búsqueda por texto cuando el servicio de embeddings no responde
-
-El índice vive en Supabase, pero el vector de la **consulta** se genera en el homelab. Si el homelab se cae, la búsqueda semántica no puede funcionar; para que el sitio no quede roto:
-
-- **Índices de texto en Supabase:** columna generada `search_tsv tsvector` sobre título + categoría + tags + bio (configuración `spanish`, con `unaccent`) con índice GIN, más `pg_trgm` para tolerar errores de tipeo.
-- **RPC `search_streams_text(query, filtros)`:** mismos filtros, exclusiones e impulso a canales de nicho que `search_streams`, pero con `ts_rank` + similitud trigram en lugar de similitud coseno.
-- **Conmutación en `/api/search`:** si `POST /embed` no responde en 1,5 s o devuelve error → usa `search_streams_text` y responde con `mode: "text"`. Un circuit breaker evita reintentar el servicio caído en cada búsqueda durante 60 s.
-- **UI:** con `mode: "text"`, un aviso discreto: "Búsqueda inteligente no disponible por un momento; mostrando resultados por palabras clave".
-- **Ingesta caída:** el buscador sigue sirviendo el último estado y muestra la hora de la última actualización (RNF-10).
-- Nuevos streamers y páginas por categoría no dependen de embeddings, así que siguen funcionando igual.
-
-## 6. Cumplimiento con Twitch
-
-- Caché de 24 h para canales no registrados (§4); ningún dato se vende ni se comparte con terceros.
+- Caché de 24 h para canales no registrados (pipeline de ingesta, en el `design.md` de `conetza-mvp`); ningún dato se vende ni se comparte con terceros.
 - Atribución "Datos de Twitch" según las guías de marca; cada resultado enlaza al canal original.
 - Las miniaturas se cargan desde el CDN de Twitch, no se copian.
 - Antes del lanzamiento, revisar el Developer Agreement vigente y, si queda alguna duda, consultar a Twitch.
 
-## 7. Seguridad de la Fase 1
+## Seguridad de la Fase 1
 
 - La service key de Supabase y las credenciales de Twitch viven solo en el pipeline y en el servidor de Next.
 - Las tablas de la Fase 1 son de solo lectura para el rol anónimo, y únicamente a través de las funciones RPC.
 - Rate limit de 30 búsquedas por minuto por IP (tabla de contadores en Postgres o middleware), para cuidar el servicio de embeddings.
 - Los eventos son anónimos: sin IP ni identificadores persistentes.
 
-## 8. Testing
+## Testing
 
 | Nivel | Herramienta | Qué cubre |
 |---|---|---|
@@ -160,20 +172,7 @@ El índice vive en Supabase, pero el vector de la **consulta** se genera en el h
 
 Nunca llamar a Twitch en CI.
 
-## 9. Fase 2 — Lado creador (resumen)
-
-Se mantiene el diseño anterior:
-- **Auth:** Supabase con Twitch y Google/YouTube; callback en Next que lee los seguidores con el `provider_token`, evalúa la verificación (mínimo en `settings`) y descarta el token.
-- **Persistencia:** al registrarse, `channels.is_registered = true` y el canal deja de estar sujeto al borrado de 24 h.
-- **RLS:** los likes solo los ve quien los dio; mensajes solo entre miembros de un match activo; bloqueos bidireccionales. Lógica crítica en funciones `SECURITY DEFINER`: `swipe`, `get_discover`, `search_creators`, `block_user`, `end_match`, `delete_my_account`.
-- **Tiempo real:** Supabase Realtime para chat y matches. **Storage:** bucket de imágenes por usuario.
-- **Qué busca cada creador:** catálogo `connection_types` (collab, amistad, compartir_experiencia) con tabla `user_connection_types`; Descubrir suma afinidad cuando coinciden y la búsqueda permite filtrar por ellos.
-- **Búsqueda de creadores:** reutiliza el modelo de embeddings sobre perfiles registrados (bio + roles + descripciones del portfolio).
-- **Roles creativos:** catálogo `roles` (streamer, vtuber, artista_2d, artista_3d, rigger, animador, widgets_alertas, editor, musico) + `user_roles`; `profiles.open_for_commissions`; `portfolio_items (id, user_id, storage_path | url, description, position)`, máximo 12. Roles con canal: verificación por seguidores; roles creativos: estado `manual_review` hasta que el admin aprueba.
-- **Comunidades:** `communities (id, slug, name, description, status pending|active)`, `community_members (community_id, user_id, joined_at)`; `posts.community_id` opcional. RLS: solo los miembros publican en el muro de una comunidad; cualquier creador verificado puede leerlo.
-- **Mi camino:** `posts.kind` (post | milestone) + `milestone_type`; tabla `post_reactions (post_id, user_id, kind)` con una reacción "celebrar".
-
-## 10. Riesgos
+## Riesgos
 
 | Riesgo | Mitigación |
 |---|---|
@@ -181,18 +180,18 @@ Se mantiene el diseño anterior:
 | Bios vacías o títulos pobres → búsqueda mala | Combinar título, categoría, tags y bio; set de evaluación con consultas reales |
 | Cambios o caídas de la API de Twitch | Servir el último estado con la hora de actualización; alertas por corridas fallidas |
 | Contenido inapropiado en resultados | Ocultar `is_mature`; reportes; ocultar canales desde el admin |
-| El homelab se cae | Búsqueda por texto en Supabase como plan B (§5.1); el buscador sigue con los últimos datos; migrar el pipeline a un VPS de USD 5 si pasa seguido |
+| El homelab se cae | Búsqueda por texto en Supabase como plan B (`design.md` de `conetza-mvp`); el buscador sigue con los últimos datos; migrar el pipeline a un VPS de USD 5 si pasa seguido |
 | Abuso del buscador | Rate limit por IP |
 | Dispersión (dos productos) | No empezar la Fase 2 hasta cumplir las metas de la Fase 1 |
 
-## 11. Costos
+## Costos
 
 | Etapa | Supabase | Front | Pipeline | Total aprox. |
 |---|---|---|---|---|
 | Desarrollo y Fase 0 | Free | Plan gratuito | Homelab | USD 0 + dominio |
 | Fase 1 lanzada | Free mientras haya tráfico diario; Pro (USD 25) si crece | Plan gratuito (revisar términos si hay ingresos) | Homelab o VPS USD 5 | USD 0–30/mes |
 
-## 12. Decisiones (ADR)
+## Decisiones (ADR)
 
 | # | Decisión | Descartado | Motivo |
 |---|---|---|---|
@@ -212,7 +211,7 @@ Se mantiene el diseño anterior:
 | D14 | Python fijado con `requires-python = "==3.12.*"` en `pipeline/pyproject.toml` | `.python-version` | Un solo lugar versionado para la versión de Python; uv la respeta al crear el entorno |
 | D15 | Un repo por solución (`conetza-web`, `conetza-search`, `conetza-supabase`) + `Conetza` para specs y marca; localmente, los de código se clonan dentro de `conetza/` | Monorepo | Cada solución con su propio CI, historial y despliegue; las specs quedan en un solo lugar para las implementaciones futuras. `conetza-supabase` se clona en una carpeta `supabase/` porque la CLI busca `supabase/config.jsonc` subiendo desde el directorio actual (en CI: `actions/checkout` con `path: supabase`) |
 
-## 13. Variables de entorno
+## Variables de entorno
 
 ```
 # web
@@ -224,3 +223,21 @@ TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET
 EMBEDDINGS_SERVICE_TOKEN, ALERT_EMAIL
 ```
 Se documentan en `.env.example`; nunca se commitea `.env`.
+
+## Áreas
+
+Partes del proyecto que una feature puede tocar. Cada feature lista las suyas en `area:` y, con GitHub, lleva un label `area:<x>` por cada una. Cada tarea pertenece a **una sola** área.
+
+| Área | Carpeta | Repo | Qué incluye |
+|------|---------|------|-------------|
+| `web` | `web/` | `Dieeid10/conetza-web` | Next.js: páginas públicas, `/api/search`, admin, UI de la Fase 2 |
+| `search` | `pipeline/` | `Dieeid10/conetza-search` | Python: ingesta de Twitch, embeddings, retención 24 h, `POST /embed`, alertas |
+| `db` | `supabase/` | `Dieeid10/conetza-supabase` | Migraciones, RLS, funciones RPC, seed y tests pgTAP |
+| `ops` | — | — (issues en `Dieeid10/Conetza`) | Lo que no es código: dominio, redes, Discord, difusión, lanzamientos |
+
+Los repos de código se clonan en su carpeta dentro de este repo, que las ignora en su `.gitignore` (ver D15).
+
+## Seguimiento
+
+Estado en GitHub: issue padre de cada feature en `Dieeid10/Conetza` y sub-issues de las tareas en el repo de su área.
+<!-- Tablero: link al GitHub Project cuando se cree. -->

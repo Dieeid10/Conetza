@@ -4,19 +4,20 @@ Conetza conecta personas con creadores de contenido: viewers que buscan qué ver
 
 ## Antes de cada tarea
 
-1. Leé `specs/001-collab-match/spec.md` (qué y por qué), `plan.md` (cómo) y `tasks.md` (orden y criterios).
+1. Leé `specs/PROJECT.md` (producto, arquitectura, decisiones y áreas) y, de la feature, `requirements.md` (qué y por qué),
+   `design.md` (cómo) y `tasks.md` (orden, área y criterios). Hoy hay una sola: `specs/features/*-conetza-mvp/`.
 2. Tomá la **primera tarea sin marcar** cuyas dependencias estén completas, salvo que el usuario indique otra.
-3. Si la tarea contradice el spec, el spec manda. Si algo es ambiguo, **preguntá antes de implementar**.
-4. Trabajá solo en lo que pide la tarea. No adelantes tareas futuras ni "mejores" decisiones registradas en `plan.md` §12 sin consultar.
+3. Si la tarea contradice los requirements o `PROJECT.md`, mandan ellos. Si algo es ambiguo, **preguntá antes de implementar**.
+4. Trabajá solo en lo que pide la tarea. No adelantes tareas futuras ni "mejores" decisiones registradas en "Decisiones (ADR)" de `PROJECT.md` sin consultar.
 
 ## Al terminar cada tarea
 
 - Tests nuevos escritos y pasando; los existentes siguen en verde.
 - Linters y tipos sin errores: `eslint` y `tsc` en `web/`; `ruff` y `mypy` en `pipeline/`.
-- Marcá la tarea con `[x]` en `tasks.md` en el mismo cambio.
-- Si cambiaste una decisión técnica, registrala en `plan.md` §12.
-- Una tarea = un branch y un PR **en el repo de código que toca**, con un mensaje que diga qué tarea cierra
-  (ej. `T-012: cliente de Twitch`). El `[x]` de `tasks.md` va en un commit de este repo (Conetza).
+- Marcá la tarea con `[x]` en `tasks.md`.
+- Si cambiaste una decisión técnica, registrala en "Decisiones (ADR)" de `PROJECT.md`.
+- Una tarea = un área = un branch y un PR **en el repo de esa área** (tabla "Áreas" de `PROJECT.md`), con
+  `[ID] T-012: título` y `Closes #N`. El `[x]` de `tasks.md` va en un commit de este repo (Conetza).
 
 ## Estructura
 
