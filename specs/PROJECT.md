@@ -169,6 +169,16 @@ events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificado
 - Rate limit de 30 búsquedas por minuto por IP (tabla de contadores en Postgres o middleware), para cuidar el servicio de embeddings.
 - Los eventos son anónimos: sin IP ni identificadores persistentes.
 
+## Estilo
+
+Rige para todas las features con web. La fuente es la guía de marca de `docs/brand/`: `tokens.json` (valores) y `README.md` (voz, componentes y accesibilidad).
+
+- **Tokens:** los de `docs/brand/tokens.json` se cargan en el `@theme` de Tailwind 4 (en `web/src/app/globals.css`), con los mismos nombres. Nada de colores ni medidas sueltas en los componentes: todo sale de un token.
+- **Tema:** el oscuro es el principal.
+- **Tipografía:** Poppins (`display`) para títulos e Inter (`sans`) para el resto, cargadas con `next/font`.
+- **Componentes:** siguen las especificaciones de la sección "Componentes clave" de `docs/brand/README.md`. Lo específico de cada pantalla va en el `design.md` de su feature.
+- **Accesibilidad:** se respeta `prefers-reduced-motion` y el contraste AA de la guía (4.5:1 en texto; 3:1 en bordes de controles, íconos y foco).
+
 ## Testing
 
 | Nivel | Herramienta | Qué cubre |

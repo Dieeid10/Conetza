@@ -31,7 +31,7 @@ Los dos lados existen por lo mismo: **que ningún creador quede solo ni invisibl
 | Hito | "¡Primer stream! Celebremos a Luna" | "Luna alcanzó una métrica" |
 
 - **Pocos viewers no es mal contenido.** Es contenido para un público más específico o un camino que recién empieza. Nunca decimos "chico", "pequeño" ni "bajo rendimiento"; decimos "de nicho" o "recién empieza su camino".
-- **Celebramos el camino.** Cada hito cuenta: el primer stream, el primer modelo terminado, los primeros 50 seguidores.
+- **Celebramos el camino.** Cada hito cuenta: el primer stream, el primer modelo terminado, la primera collab. Los emblemas se ganan por acciones y constancia, nunca por cantidad de seguidores o viewers.
 - **Conectar no es networking.** Hablamos de personas, amistad y experiencia compartida, no de "contactos" ni de "oportunidades".
 - **Quitamos presión.** Los likes son privados y nadie se entera de un pass. El texto nunca apura ("¡Respondé ya!") ni culpa ("Te dejaron en visto").
 - **Frases cortas.** Un botón tiene 1 a 3 palabras y un verbo en imperativo con voseo: "Buscar", "Conectar", "Ver canal", "Mandar mensaje".

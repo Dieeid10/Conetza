@@ -30,7 +30,7 @@ Quien llega desde X, Instagram o TikTok entra casi siempre desde el celular.
 
 - Búsqueda real, datos reales de Twitch o embeddings (Fase 1).
 - Login, cuentas, verificación de seguidores o cualquier dato de usuario persistente fuera de la lista de espera (Fase 2).
-- Que las acciones de la demo (like, pasar, reaccionar, publicar, unirse) se guarden: se conservan al navegar y se pierden al recargar (AC-9.5).
+- Que las acciones de la demo (conectar, pasar, reaccionar, publicar, unirse) se guarden: se conservan al navegar y se pierden al recargar (AC-9.5).
 - Secciones completas del área de creadores más allá de las seis de US-10 a US-15; el resto aparece como "Próximamente" (US-16). Guardados y Notificaciones quedan fuera del menú.
 - Panel para administrar la lista de espera (alcanza con consultarla en la base; el panel es de T-021). Las bajas pedidas por mail se procesan a mano.
 - Política de privacidad completa y términos del lanzamiento (siguen en T-024); acá va solo una versión breve de Fase 0.
@@ -159,7 +159,7 @@ Como creador quiero recorrer el área de creadores sin registrarme para ver si C
 - **AC-9.1** CUANDO el visitante entra al área de creadores, el sistema DEBE mostrarla con la sesión de un creador de prueba ficticio, sin login.
 - **AC-9.2** El sistema DEBE mostrar el aviso "Demo con datos de ejemplo" sin hacer scroll, en 360 × 640 px, en todas las pantallas del área de creadores, junto con un acceso a la lista de espera.
 - **AC-9.3** El menú DEBE mostrar como secciones navegables Inicio, Perfil, Buscar collab, Buscar artistas, Mi camino y Comunidad; y como "Próximamente" las de US-16.
-- **AC-9.4** CUANDO el visitante realiza una acción (like, pasar, reaccionar, publicar, unirse a la comunidad), el sistema DEBE dar una respuesta visual y aclarar que en la demo se pierde al recargar.
+- **AC-9.4** CUANDO el visitante realiza una acción (conectar, pasar, reaccionar, publicar, unirse a la comunidad), el sistema DEBE dar una respuesta visual y aclarar que en la demo se pierde al recargar.
 - **AC-9.5** Mientras el visitante navega entre secciones sin recargar, el sistema DEBE conservar las acciones que hizo; CUANDO recarga la página, el sistema DEBE volver a los datos de ejemplo iniciales.
 - **AC-9.6** CUANDO se abre una dirección de un perfil o una sección que no existe, el sistema DEBE mostrar una pantalla "No encontrado" con un acceso de vuelta a la demo.
 
@@ -185,7 +185,7 @@ Como creador quiero ver cómo se ve un perfil para imaginar el mío.
 
 #### US-12 — Buscar collab
 
-Como creador quiero buscar a otros creadores y hacer match para encontrar collabs, amistades o gente con quien compartir el camino.
+Como creador quiero buscar a otros creadores y conectar para encontrar collabs, amistades o gente con quien compartir el camino.
 
 **Criterios de aceptación**
 
@@ -197,9 +197,9 @@ Como creador quiero buscar a otros creadores y hacer match para encontrar collab
   - formato: jugar juntos, charla/podcast, evento/maratón o crear contenido juntos.
 - **AC-12.2b** El sistema DEBE mostrar los horarios en la zona horaria del visitante, con la aclaración "Horarios en tu zona horaria".
 - **AC-12.3** El sistema DEBE ofrecer dos vistas sobre los mismos resultados: lista y modo swipe.
-- **AC-12.4** En modo swipe, el sistema DEBE mostrar de a un perfil con nombre, roles, categorías, horario, qué busca, formatos e intereses, y dejar pasarlo o darle like deslizando o con botones. El swipe NO DEBE mostrar el perfil del creador de prueba ni los perfiles ya pasados o likeados en la sesión.
-- **AC-12.5** CUANDO el creador de prueba da like a un perfil marcado en los datos de ejemplo como interés mutuo, el sistema DEBE mostrar la pantalla "¡Es un match!" con el perfil y una aclaración de que los mensajes llegan con la versión real.
-- **AC-12.5b** CUANDO da like a un perfil sin interés mutuo, el sistema DEBE mostrar "Le diste like, te avisamos si hay match".
+- **AC-12.4** En modo swipe, el sistema DEBE mostrar de a un perfil con nombre, roles, categorías, horario, qué busca, formatos e intereses, y dejar elegir "Conectar" o "Pasar" deslizando o con botones. El swipe NO DEBE mostrar el perfil del creador de prueba ni los perfiles con los que ya eligió Conectar o Pasar en la sesión.
+- **AC-12.5** CUANDO el creador de prueba elige Conectar con un perfil marcado en los datos de ejemplo como interés mutuo, el sistema DEBE mostrar la pantalla "¡Se conectaron!" con los dos perfiles, lo que tienen en común y un solo botón, "Mandar mensaje", que lleva a la explicación de Mensajes (US-16) con la aclaración de que los mensajes llegan con la versión real.
+- **AC-12.5b** CUANDO elige Conectar con un perfil sin interés mutuo, el sistema DEBE mostrar "Listo, te avisamos si se conectan".
 - **AC-12.5c** Entre uno de cada 2 y uno de cada 3 perfiles de ejemplo DEBE estar marcado como interés mutuo.
 - **AC-12.6** SI los filtros o la búsqueda no devuelven perfiles, el sistema DEBE avisarlo y ofrecer quitar los filtros; CUANDO se terminan los perfiles del modo swipe, DEBE avisarlo e invitar a anotarse en la lista de espera.
 - **AC-12.7** CUANDO el creador de prueba toca un perfil de la lista, el sistema DEBE abrirlo (US-11).
@@ -241,8 +241,8 @@ Como creador quiero saber qué más va a tener Conetza aunque todavía no se pue
 **Criterios de aceptación**
 
 - **AC-16.1** El menú DEBE mostrar estas secciones marcadas como "Próximamente", cada una con una línea que explique qué va a hacer:
-  - **Matches:** mirá todos los creadores con los que hiciste match.
-  - **Mensajes:** chateá con tus matches, con rompehielos para arrancar la charla.
+  - **Conexiones:** mirá todos los creadores con los que te conectaste.
+  - **Mensajes:** chateá con tus conexiones, con rompehielos para arrancar la charla.
   - **Agenda de collabs:** organizá las fechas y horarios de tus collabs en un solo lugar.
   - **Eventos:** enterate de los eventos de la comunidad y sumate.
   - **Encargos:** pedile trabajos a artistas y seguí cada encargo de punta a punta.
