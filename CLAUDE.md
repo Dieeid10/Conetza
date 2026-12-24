@@ -5,7 +5,7 @@ Conetza conecta personas con creadores de contenido: viewers que buscan qué ver
 ## Antes de cada tarea
 
 1. Leé `specs/PROJECT.md` (producto, arquitectura, decisiones y áreas) y, de la feature, `requirements.md` (qué y por qué),
-   `design.md` (cómo) y `tasks.md` (orden, área y criterios). Hoy hay una sola: `specs/features/*-conetza-mvp/`.
+   `design.md` (cómo) y `tasks.md` (orden, área y criterios). Cada feature vive en `specs/features/<ID>-<slug>/` (ej.: `conetza-mvp/`, `1-landing-demo/`).
 2. Tomá la **primera tarea sin marcar** cuyas dependencias estén completas, salvo que el usuario indique otra.
 3. Si la tarea contradice los requirements o `PROJECT.md`, mandan ellos. Si algo es ambiguo, **preguntá antes de implementar**.
 4. Trabajá solo en lo que pide la tarea. No adelantes tareas futuras ni "mejores" decisiones registradas en "Decisiones (ADR)" de `PROJECT.md` sin consultar.

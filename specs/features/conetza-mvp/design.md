@@ -74,5 +74,5 @@ Se mantiene el diseño anterior:
 - **Búsqueda de creadores:** reutiliza el modelo de embeddings sobre perfiles registrados (bio + roles + descripciones del portfolio).
 - **Roles creativos:** catálogo `roles` (streamer, vtuber, artista_2d, artista_3d, rigger, animador, widgets_alertas, editor, musico) + `user_roles`; `profiles.open_for_commissions`; `portfolio_items (id, user_id, storage_path | url, description, position)`, máximo 12. Roles con canal: verificación por seguidores; roles creativos: estado `manual_review` hasta que el admin aprueba.
 - **Comunidades:** `communities (id, slug, name, description, status pending|active)`, `community_members (community_id, user_id, joined_at)`; `posts.community_id` opcional. RLS: solo los miembros publican en el muro de una comunidad; cualquier creador verificado puede leerlo.
-- **Mi camino:** `posts.kind` (post | milestone) + `milestone_type`; tabla `post_reactions (post_id, user_id, kind)` con una reacción "celebrar".
+- **Mi camino:** `posts.kind` (post | milestone) + `milestone_type`; tabla `post_reactions (post_id, user_id, kind)` con una reacción "celebrar". Metas y emblemas: se otorgan por acciones y constancia, nunca por seguidores o viewers; su modelo de datos se diseña al arrancar la Fase 2.
 

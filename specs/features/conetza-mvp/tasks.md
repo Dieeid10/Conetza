@@ -24,9 +24,9 @@ created: 2026-12-11
 
 - [x] **T-001 · Dominio, mail y redes** — conetza.ar y conetza.com.ar; Gmail interno; hola@conetza.ar con reenvío; @conetza en X, Instagram, TikTok y Twitch.
   - Área: ops
-- [ ] **T-002 · Landing** — propuesta de valor, demo del buscador (capturas o video corto) y formulario de lista de espera.
-  - Área: ops <!-- a confirmar: ¿página en web/ o herramienta externa? -->
-- [ ] **T-003 · Discord "Buscá tu collab"** — canales por categoría.
+- [ ] **T-002 · Landing** — se hace en la feature `1-landing-demo` (#1) (landing en `web/` con demo interactiva, lista de espera y política de privacidad breve). Se marca cuando esa feature termine.
+  - Área: web, db (ver las tareas de `landing-demo`)
+- [x] **T-003 · Discord "Buscá tu collab"** — canales por categoría.
   - Área: ops
 - [ ] **T-004 · Difusión y medición (2 semanas)** — ✅ decisión registrada: ¿100 inscriptos? → Fase 1.
   - Área: ops
@@ -98,7 +98,7 @@ created: 2026-12-11
 - [ ] **T-042 · Búsqueda de servicios creativos** · RF-44 — filtro por rol y por "Abierto a encargos" sobre la búsqueda semántica.
 - [ ] **T-043 · Comunidades** · RF-45, RF-46 — comunidades con muro propio, membresía, propuesta y aprobación; comunidades iniciales en el seed.
   ✅ pgTAP: alguien que no es miembro no puede publicar en el muro de una comunidad.
-- [ ] **T-044 · Mi camino** · RF-47 — posts de hito y reacción "celebrar".
+- [ ] **T-044 · Mi camino** · RF-47 — posts de hito, reacción "celebrar", metas y emblemas por acciones y constancia (nunca por seguidores o viewers).
 - [ ] **T-040 · E2E y lanzamiento de la Fase 2**.
 
 ## Backlog Fase 3

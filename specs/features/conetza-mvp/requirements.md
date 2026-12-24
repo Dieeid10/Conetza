@@ -41,6 +41,7 @@ Como viewer que llega desde Google quiero páginas como "streams de carpintería
 
 **US-07 · Reclamá tu canal**
 Como streamer que se encontró en Conetza quiero dejar mi email para enterarme cuando abra el lado creador.
+- Usa la misma lista que la lista de espera de la Fase 0 (`1-landing-demo`), con el motivo "reclamar canal".
 
 **US-08 · Administración del índice**
 Como administrador quiero ver el estado de la ingesta, ajustar los umbrales, ocultar canales reportados y ver las métricas.
@@ -49,7 +50,7 @@ Como administrador quiero ver el estado de la ingesta, ajustar los umbrales, ocu
 
 **US-09** Login con Twitch o YouTube y verificación de seguidores (mínimo 50, configurable; revisión manual si YouTube oculta el conteo).
 **US-10** Vincular varias plataformas; al registrarse, los datos del canal se guardan de forma persistente.
-**US-11** Onboarding (bio, 1 a 5 categorías, idiomas, zona horaria, **qué busca: Collab, Amistad o Compartir experiencia** (uno o más), 18+), editar perfil y borrar cuenta.
+**US-11** Onboarding (bio, 1 a 5 categorías, idiomas, zona horaria, horario de stream (mañana, tarde, noche o madrugada, guardado con la zona horaria real), **qué busca: Collab, Amistad o Compartir experiencia** (uno o más), formatos de collab (jugar juntos, charla/podcast, evento/maratón, crear contenido juntos), 18+), editar perfil y borrar cuenta.
 **US-12** Descubrir creadores afines de a uno; like/pass privados; match mutuo con notificación; deshacer match.
 **US-13** Buscar creadores describiendo lo que necesito ("alguien que también haga vtubing y quiera charlar de cómo crecer") y filtrar por qué busca cada uno: collab, amistad o compartir experiencia.
 **US-14** Chat 1 a 1 en tiempo real con rompehielos.
@@ -59,7 +60,8 @@ Como administrador quiero ver el estado de la ingesta, ajustar los umbrales, ocu
 **US-18 · Roles y portfolio** Como artista (2D, 3D, rigger, animador, creador de widgets y alertas, editor) quiero un perfil con mi rol, mi portfolio y el estado "Abierto a encargos", para que me encuentren los creadores que necesitan mi trabajo.
 **US-19 · Buscar servicios creativos** Como creador quiero describir lo que necesito ("rigger para modelo 2D estilo anime") y encontrar artistas que estén abiertos a encargos.
 **US-20 · Comunidades** Como VTuber hispana quiero unirme a comunidades temáticas (VTubers hispanos, Artistas 2D, Streamers de terror) con su propio muro, para encontrar a mi gente en un solo lugar.
-**US-21 · Mi camino** Como creador quiero compartir hitos (primer stream, primer modelo terminado, 100 seguidores) y que los demás los celebren, para sentir que no recorro el camino solo.
+**US-21 · Mi camino** Como creador quiero compartir hitos (primer stream, primer modelo terminado, primera collab) y que los demás los celebren, y ver mis metas y emblemas, para sentir que no recorro el camino solo.
+- Los emblemas y metas se ganan por acciones y constancia (por ejemplo: primera collab, 10 streams, ayudar a otro creador), nunca por cantidad de seguidores o viewers.
 
 ## Métricas de éxito (3 meses después de lanzar la Fase 1)
 
@@ -75,7 +77,7 @@ Como administrador quiero ver el estado de la ingesta, ajustar los umbrales, ocu
 
 1. ~~Nombre~~ → **Conetza** (conetza.ar y conetza.com.ar disponibles).
 2. Confirmar los criterios de nuevo streamer (10 viewers / 500 seguidores / 12 meses).
-3. Confirmar 18+ y mínimo de 50 seguidores para el lado creador.
+3. ~~18+~~ → confirmado para todo el producto (regla clave de `PROJECT.md`). Falta confirmar el mínimo de 50 seguidores para el lado creador.
 4. Confirmar la lectura de la regla de 24 h de Twitch antes del lanzamiento.
 5. ¿Solo LATAM o todo el mundo hispanohablante?
 6. ¿Categorías propias o las de Twitch?

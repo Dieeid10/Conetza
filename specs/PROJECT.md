@@ -24,7 +24,7 @@
 | | Fase 1 — Buscador público (MVP) | Fase 2 — Red de creadores |
 |---|---|---|
 | Para quién | Viewers (sin cuenta) | Creadores verificados |
-| Qué hace | Encuentra streams en vivo por descripción, sin sesgo por popularidad, y muestra nuevos streamers | Perfiles con roles, comunidades, muro para compartir el camino, Descubrir y match, chat con rompehielos, búsqueda de creadores y servicios creativos |
+| Qué hace | Encuentra streams en vivo por descripción, sin sesgo por popularidad, y muestra nuevos streamers | Perfiles con roles, comunidades, muro para compartir el camino, Descubrir y match, chat con rompehielos, búsqueda de creadores y servicios creativos, agenda de collabs, guardados y notificaciones |
 | De dónde salen los datos | API de Twitch (funciona con cero usuarios) | Usuarios registrados |
 
 El buscador resuelve el arranque en frío (sirve desde el día uno) y lleva creadores hacia el lado de collabs con "Reclamá tu canal".
@@ -50,22 +50,29 @@ El buscador resuelve el arranque en frío (sirve desde el día uno) y lleva crea
 
 | Fase | Incluye | Umbral para avanzar |
 |---|---|---|
-| **0 — Validación (2 semanas)** | Landing con demo del buscador, lista de espera de creadores, Discord "Buscá tu collab", difusión en X | 100 inscriptos |
+| **0 — Validación (2 semanas)** | Landing con demo del buscador y del área de creadores, lista de espera (creadores y viewers), Discord de Conetza ("Buscá tu collab"), difusión en redes | 100 inscriptos |
 | **1 — Buscador público (MVP)** | Búsqueda semántica de streams en vivo de Twitch en español, filtros, sección Nuevos streamers, páginas por categoría (SEO), Reclamá tu canal, métricas | Métricas de éxito de `conetza-mvp` |
-| **2 — Red de creadores** | Login Twitch/YouTube con mínimo de seguidores, perfil con roles y portfolio, comunidades, muro y "Mi camino", Descubrir, match, chat, búsqueda de creadores y servicios creativos, moderación | — |
+| **2 — Red de creadores** | Login Twitch/YouTube con mínimo de seguidores, perfil con roles y portfolio, comunidades, muro y "Mi camino", Descubrir, match, chat, búsqueda de creadores y servicios creativos, agenda de collabs, guardados (creadores, artistas y posts), notificaciones, moderación | — |
 | **3 — Expansión** | Cuentas de viewer (seguir, alertas), YouTube y Kick en vivo, otros rubros, monetización | — |
 
+**Backlog de la Fase 2 (no es MVP de la fase):**
+- Segunda ola: **Encargos** (pedir y seguir trabajos a artistas), en la misma ola que Mi camino y Comunidades, que siguen dentro de la Fase 2.
+- Después: **Eventos** (eventos de la comunidad) y **Visibilidad** (destacar el perfil; candidata a la parte paga).
+
 ## Reglas clave
+
+- **Solo mayores de 18:** Conetza es solo para mayores de 18 (match y chat entre desconocidos), en todo el producto: lista de espera, demo y Fase 2. Si se detecta un menor, se cierra la cuenta.
 
 - **Regla de 24 horas de Twitch:** los datos de canales no registrados (y sus embeddings) se guardan solo como caché de hasta 24 h, sin compartirlos con terceros. Los canales registrados que autorizaron se guardan de forma persistente.
 - **Lenguaje:** nunca "chico", "pequeño" ni "bajo rendimiento". Se dice "de nicho" o "recién empieza su camino".
 - El mínimo de seguidores aplica solo a los roles con canal (streamer, VTuber); los roles creativos se verifican con portfolio y revisión manual; el buscador y Nuevos streamers incluyen canales de cualquier tamaño.
 - Contenido adulto oculto por defecto en lo público.
+- Mi camino: los emblemas y metas se ganan por acciones y constancia, nunca por cantidad de seguidores o viewers.
 - Límite de 30 búsquedas por minuto por IP.
 
 ## Monetización prevista (no en el MVP)
 
-Perfil destacado para creadores registrados, tienda de widgets para streamers, acceso para marcas que buscan creadores de nicho; comisión opcional por encargos a artistas (a evaluar).
+Perfil destacado para creadores registrados (la sección Visibilidad del backlog de la Fase 2), tienda de widgets para streamers, acceso para marcas que buscan creadores de nicho; comisión opcional por encargos a artistas (a evaluar).
 
 ---
 
@@ -139,7 +146,7 @@ live_streams                          -- estado actual; se reemplaza en cada cor
 
 ingestion_runs (id, started_at, finished_at, streams, new_channels, embeddings, errors jsonb)
 settings (key, value jsonb)  -- new_streamer_max_viewers=10, max_followers=500, max_account_age_days=365, min_followers_creator=50
-waitlist (id, email, twitch_login, created_at)
+waitlist (id, email, role, twitch_login, reason, consent_at, policy_version, created_at)  -- reason: lista_espera | reclamar_canal; detalle en 1-landing-demo
 events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificadores)
 ```
 
@@ -157,7 +164,8 @@ events (id, name, props jsonb, created_at)  -- anónimos (sin IP ni identificado
 ## Seguridad de la Fase 1
 
 - La service key de Supabase y las credenciales de Twitch viven solo en el pipeline y en el servidor de Next.
-- Las tablas de la Fase 1 son de solo lectura para el rol anónimo, y únicamente a través de las funciones RPC.
+- Las tablas de la Fase 1 son de solo lectura para el rol anónimo, y únicamente a través de las funciones RPC. Excepción: `waitlist` y `events` aceptan solo agregar filas (nunca leer, modificar ni borrar).
+- La IP no se guarda. Solo el límite de inscripciones la usa como hash con una sal que rota cada día, y la descarta a los 10 minutos (`1-landing-demo`).
 - Rate limit de 30 búsquedas por minuto por IP (tabla de contadores en Postgres o middleware), para cuidar el servicio de embeddings.
 - Los eventos son anónimos: sin IP ni identificadores persistentes.
 
