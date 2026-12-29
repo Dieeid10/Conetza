@@ -40,7 +40,7 @@ created: 2026-12-24
   - Depende: T2
   - Cubre: AC-2.12
 
-- [ ] **T4** — Función `log_event` con lista cerrada, reemplazo de emails y límite por IP (Dieeid10/conetza-supabase#4)
+- [x] **T4** — Función `log_event` con lista cerrada, reemplazo de emails y límite por IP (Dieeid10/conetza-supabase#4)
   - Área: db
   - Archivos: migración nueva `<ts>_log_event.sql`, `tests/020_events.test.sql`
   - Hecho cuando: pgTAP prueba que acepta `visit`, `search` y `click` con sus claves; rechaza nombres, claves de más y largos mayores al máximo; reemplaza lo que tenga forma de email por `[email]`; pasado el límite (120 en 10 minutos por `ip_hash`) no guarda y no falla; solo la ejecuta `service_role`.
