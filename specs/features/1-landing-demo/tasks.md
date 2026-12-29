@@ -20,7 +20,7 @@ created: 2026-12-24
 
 ## Fase 1 — Base de datos
 
-- [ ] **T1** — Migración: tablas `waitlist`, `events` y `rate_limit_hits` con RLS y sin permisos para `anon`/`authenticated` (Dieeid10/conetza-supabase#1)
+- [x] **T1** — Migración: tablas `waitlist`, `events` y `rate_limit_hits` con RLS y sin permisos para `anon`/`authenticated` (Dieeid10/conetza-supabase#1)
   - Área: db
   - Archivos: `migrations/<ts>_landing_waitlist_events.sql`, `tests/010_waitlist.test.sql` (permisos de tablas)
   - Hecho cuando: `npx supabase db reset` aplica la migración; pgTAP prueba que `anon` y `authenticated` no pueden leer, insertar, modificar ni borrar en las tres tablas; que los `check` y el `unique (email_normalized, reason)` existen; y que ninguna tabla tiene una columna de IP.

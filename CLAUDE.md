@@ -45,15 +45,24 @@ git clone git@github.com:Dieeid10/conetza-supabase.git supabase   # la carpeta t
 
 ```bash
 cd supabase && npm install     # instala la CLI de Supabase (devDependency)
-cd supabase && npx supabase start      # base local
-cd supabase && npx supabase db reset   # recrea el esquema y corre seed.sql
-cd supabase && npx supabase test db    # tests pgTAP
+gh pr checks <N> -R Dieeid10/conetza-supabase --watch   # tests pgTAP: corren en el CI del PR
+cd supabase && npx supabase db push --remote --dry-run   # después del merge, desde main: muestra qué aplicaría
+cd supabase && npx supabase db push --remote    # la aplica al proyecto remoto (lo corre el usuario)
 cd web && npm run dev          # web en local
 cd web && npm test             # vitest
 cd web && npm run lint && npm run typecheck
 cd pipeline && uv run pytest   # tests del pipeline
 cd pipeline && uv run ruff check . && uv run mypy .
 ```
+
+### Flujo de la base (sin Docker local)
+
+La máquina de desarrollo tiene poca RAM: no se levanta Supabase local (`supabase start`, `db reset` y `test db` necesitan Docker).
+
+1. Migración y tests pgTAP en un branch → PR en `conetza-supabase`.
+2. El CI crea una base descartable, aplica las migraciones y corre pgTAP. Donde una tarea pide `db reset` o pgTAP, vale el CI en verde.
+3. Merge → el usuario actualiza `main` y corre `npx supabase db push --remote`. El agente nunca aplica migraciones al proyecto remoto.
+4. Una migración ya aplicada no se edita: se corrige con una migración nueva.
 
 ## Reglas no negociables
 
