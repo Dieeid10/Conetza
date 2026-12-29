@@ -26,7 +26,7 @@ created: 2026-12-24
   - Hecho cuando: `npx supabase db reset` aplica la migración; pgTAP prueba que `anon` y `authenticated` no pueden leer, insertar, modificar ni borrar en las tres tablas; que los `check` y el `unique (email_normalized, reason)` existen; y que ninguna tabla tiene una columna de IP.
   - Cubre: AC-2.9, AC-8.5, AC-8.6, NFR-5
 
-- [ ] **T2** — Función `join_waitlist` con validación, deduplicación, campo trampa y límite por IP (Dieeid10/conetza-supabase#2)
+- [x] **T2** — Función `join_waitlist` con validación, deduplicación, campo trampa y límite por IP (Dieeid10/conetza-supabase#2)
   - Área: db
   - Archivos: migración nueva `<ts>_join_waitlist.sql`, `tests/010_waitlist.test.sql`
   - Hecho cuando: pgTAP prueba los 7 pasos del design (deduplica sin distinguir mayúsculas y por motivo; motivos distintos se guardan aparte; exige usuario de Twitch en `reclamar_canal`; `''` → `null`; quita la "@"; devuelve `invalid` con los campos; con `p_honeypot` no guarda; el 6.º intento en 10 minutos da `rate_limited`; `p_policy_version` futura lanza excepción); `revoke execute … from public, anon, authenticated` y `has_function_privilege` solo `true` para `service_role`; `set search_path = ''`.
