@@ -97,7 +97,7 @@ created: 2026-12-24
   - Depende: T4, T6
   - Cubre: AC-17.2, AC-17.3, AC-17.5, AC-17.6, NFR-4
 
-- [ ] **T12** — Registro de visitas y clics (Dieeid10/conetza-web#8)
+- [x] **T12** — Registro de visitas y clics (Dieeid10/conetza-web#8)
   - Área: web
   - Archivos: `src/components/analytics/PageViewTracker.tsx`, `src/app/layout.tsx`, `WaitlistProvider` (clic con motivo)
   - Hecho cuando: hay un evento `visit` al cargar cada página y al cambiar de ruta; tocar un botón de lista de espera registra `click` con su motivo y el del Discord registra `click` `discord` (tests de componente con `track` simulado).
