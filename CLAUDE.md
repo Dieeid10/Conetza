@@ -48,9 +48,10 @@ cd supabase && npm install     # instala la CLI de Supabase (devDependency)
 gh pr checks <N> -R Dieeid10/conetza-supabase --watch   # tests pgTAP: corren en el CI del PR
 cd supabase && npx supabase db push --remote --dry-run   # después del merge, desde main: muestra qué aplicaría
 cd supabase && npx supabase db push --remote    # la aplica al proyecto remoto (lo corre el usuario)
-cd web && npm run dev          # web en local
-cd web && npm test             # vitest
-cd web && npm run lint && npm run typecheck
+cd web && pnpm install        # dependencias (pnpm; una vez: npm install -g pnpm)
+cd web && pnpm dev            # web en local
+cd web && pnpm test           # vitest
+cd web && pnpm lint && pnpm typecheck
 cd pipeline && uv run pytest   # tests del pipeline
 cd pipeline && uv run ruff check . && uv run mypy .
 ```

@@ -49,7 +49,7 @@ created: 2026-12-24
 
 ## Fase 2 — Base de la web
 
-- [ ] **T5** — Tokens de marca en Tailwind 4 y test de valores sueltos (Dieeid10/conetza-web#1)
+- [x] **T5** — Tokens de marca en Tailwind 4 y test de valores sueltos (Dieeid10/conetza-web#1)
   - Área: web
   - Archivos: `scripts/sync-tokens.mjs`, `src/styles/tokens.css`, `src/app/globals.css`, `src/__tests__/no-loose-values.test.ts`
   - Hecho cuando: el script regenera `tokens.css` desde `../docs/brand/tokens.json` con la traducción del design (valores `dark`, defaults de Tailwind reseteados, bloque aparte con borde 1 px, foco 2 px y ancho 420 px); `globals.css` lo importa y usa `bg`/`ink`/`font-sans` y el anillo `focus`; el test falla si hay hex, `rgb(` o `px` en `src/app` o `src/components` fuera de `tokens.css`.
