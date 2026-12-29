@@ -90,7 +90,7 @@ created: 2026-12-24
   - Depende: T5, T9
   - Cubre: AC-2.1, AC-2.2, AC-2.3, AC-2.4, AC-2.5, AC-2.7, AC-2.8, AC-2.10, AC-2.11, AC-2.13, AC-8.2, AC-8.4, NFR-3
 
-- [ ] **T11** — Eventos: `sanitize`, `track` y Route Handler `/api/events` (Dieeid10/conetza-web#7)
+- [x] **T11** — Eventos: `sanitize`, `track` y Route Handler `/api/events` (Dieeid10/conetza-web#7)
   - Área: web
   - Archivos: `src/lib/analytics/{sanitize,track}.ts`, `src/app/api/events/route.ts`, tests unitarios
   - Hecho cuando: `sanitize` arma el origen (solo `utm_source` de la lista cerrada o `ref:<host>` si el host del referrer es distinto del propio), recorta a 100 caracteres y reemplaza emails; `track` usa `sendBeacon` (o `fetch` con `keepalive`), manda el origen solo en la primera visita de la carga y nunca lanza error; el Route Handler valida, calcula el hash con `getClientIp`, llama a `log_event` y responde siempre `204`.

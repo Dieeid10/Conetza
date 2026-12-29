@@ -246,7 +246,8 @@ DemoBanner({ withWaitlist?: boolean })    // "Demo con datos de ejemplo"
 ### Variables de entorno de `web`
 
 - `NEXT_PUBLIC_SUPABASE_URL` (ya existe; es pública y el servidor la reusa).
-- Solo de servidor: `SUPABASE_SERVICE_ROLE_KEY`, `IP_HASH_SECRET`, `DISCORD_INVITE_URL` (opcional), `CLIENT_IP_HEADER` (opcional; por defecto `x-forwarded-for`).
+- Solo de servidor: `SUPABASE_SERVICE_ROLE_KEY`, `IP_HASH_SECRET`, `DISCORD_INVITE_URL` (opcional), `CLIENT_IP_HEADER` (opcional; por defecto `x-forwarded-for`), `TRACK_EVENTS` (opcional).
+- **`TRACK_EVENTS`:** vacía, `/api/events` guarda eventos solo en la web publicada, porque el entorno local usa la misma base y ensuciaría las métricas de T-004. `true` los activa en local y `false` los apaga siempre (E2E).
 
 ## Estilo de la demo
 
