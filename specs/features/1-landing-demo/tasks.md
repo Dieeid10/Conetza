@@ -33,7 +33,7 @@ created: 2026-12-24
   - Depende: T1
   - Cubre: AC-2.4, AC-2.5, AC-2.6, AC-2.9, AC-2.10, AC-2.11, AC-3.3, AC-8.5, AC-8.6, NFR-5
 
-- [ ] **T3** — Purga de `rate_limit_hits` y jobs de `pg_cron` (Dieeid10/conetza-supabase#3)
+- [x] **T3** — Purga de `rate_limit_hits` y jobs de `pg_cron` (Dieeid10/conetza-supabase#3)
   - Área: db
   - Archivos: migración nueva `<ts>_rate_limit_purge.sql`, `tests/030_purge.test.sql`
   - Hecho cuando: `purge_rate_limit_hits()` borra los registros de más de 10 minutos y `join_waitlist` la llama al inicio; hay un job cada minuto para la purga y uno semanal que borra `cron.job_run_details` de más de 7 días; la función no la puede ejecutar `public`/`anon`/`authenticated` (pgTAP).
