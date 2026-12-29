@@ -61,7 +61,7 @@ created: 2026-12-24
   - Hecho cuando: `getClientIp` usa `x-forwarded-for` por defecto, respeta `CLIENT_IP_HEADER`, toma la primera IP, normaliza IPv6 a /64 y devuelve `'local'` sin header; `hashIp` es estable en el día, cambia al día siguiente y nunca devuelve la IP; los tres módulos importan `server-only`; `.env.example` documenta las variables nuevas.
   - Cubre: AC-2.12, NFR-4, NFR-5
 
-- [ ] **T7** — Test de CI: secretos fuera del bundle del cliente (Dieeid10/conetza-web#3)
+- [x] **T7** — Test de CI: secretos fuera del bundle del cliente (Dieeid10/conetza-web#3)
   - Área: web
   - Archivos: `scripts/check-client-bundle.mjs`, `.github/workflows/ci.yml`
   - Hecho cuando: el job de CI hace `next build` con valores de prueba conocidos en `SUPABASE_SERVICE_ROLE_KEY` e `IP_HASH_SECRET` y el script falla si esos valores o sus nombres aparecen en `.next/static/` (verificado a mano rompiéndolo una vez: importar la clave desde un componente de cliente hace fallar el job).
