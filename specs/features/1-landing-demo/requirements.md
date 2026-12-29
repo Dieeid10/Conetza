@@ -46,9 +46,10 @@ Como visitante quiero entender en segundos qué es Conetza y qué puedo hacer pa
 **Criterios de aceptación**
 
 - **AC-1.1** CUANDO un visitante abre la landing, el sistema DEBE mostrar en el hero, sin hacer scroll en un celular de 360 × 640 px, la propuesta de valor, un botón para anotarse en la lista de espera y, si el enlace está configurado (AC-4.3), un botón para unirse al Discord de Conetza con el subtítulo "Buscá tu collab".
-- **AC-1.2** La landing DEBE mostrar accesos a la demo del buscador y a la demo del área de creadores en la primera sección después del hero.
+- **AC-1.2** La landing DEBE incluir la demo del buscador como primera sección después del hero. El hero DEBE tener un enlace que baje al buscador y otro que abra la demo del área de creadores; MIENTRAS una de esas demos no esté publicada, DEBE mostrar "Muy pronto" en lugar de su enlace.
 - **AC-1.3** El sistema DEBE usar español rioplatense con voseo y NO DEBE usar "chico", "pequeño" ni "bajo rendimiento" para referirse a un canal (RN-13).
 - **AC-1.4** El pie de la landing, de las demos y de la política DEBE enlazar a la política de privacidad y aclarar que Conetza es solo para mayores de 18.
+- **AC-1.5** El hero DEBE mostrar dos lados de igual peso, ver y conectar, cada uno con tres ejemplos que el visitante puede tocar: carpintería, dibujo y terror; collab, artistas y Mi camino. Cada ejemplo DEBE llevar la etiqueta "Ejemplo" y NO DEBE guardar nada ni registrar eventos.
 
 #### US-2 — Anotarme en la lista de espera
 
@@ -106,12 +107,12 @@ Como viewer quiero escribir lo que quiero ver o aprender y ver resultados de eje
 
 **Criterios de aceptación**
 
-- **AC-5.1** El sistema DEBE mostrar el aviso "Demo con datos de ejemplo" sin hacer scroll, en 360 × 640 px, en todas las pantallas de la demo del buscador (incluida Nuevos streamers).
+- **AC-5.1** El sistema DEBE mostrar el aviso "Demo con datos de ejemplo" junto al título de la sección del buscador, visible sin más scroll al llegar desde el enlace del hero, en 360 × 640 px.
 - **AC-5.2** CUANDO el visitante busca un texto, el sistema DEBE mostrar los streams ficticios que contengan alguna palabra del texto en el título, la categoría, los tags o la descripción del canal, sin distinguir mayúsculas ni tildes e ignorando las palabras vacías de una lista cerrada ("de", "que", "un"…). SI el texto queda vacío, el sistema DEBE mostrar las sugerencias de AC-5.5.
 - **AC-5.3** Cada resultado en vivo DEBE mostrar miniatura, nombre del canal, título, categoría, tags, viewers, tiempo en vivo y seguidores; un resultado fuera de línea DEBE mostrar "Fuera de línea" en lugar de viewers y tiempo en vivo.
 - **AC-5.4** La relevancia DEBE ser la cantidad de campos de AC-5.2 que coinciden; el sistema DEBE ordenar por relevancia y, a igual relevancia, primero el de menos viewers; los fuera de línea van después de los en vivo de igual relevancia. NUNCA DEBE ordenar por viewers de mayor a menor (RN-02).
 - **AC-5.5** SI la búsqueda no tiene resultados, el sistema DEBE sugerir búsquedas de ejemplo.
-- **AC-5.6** CUANDO el visitante entra a la demo sin haber buscado, el sistema DEBE ofrecer búsquedas de ejemplo, entre ellas "tutorial de dibujo digital" y "alguien jugando terror que charle tranqui"; cada búsqueda sugerida (de AC-5.5 o AC-5.6) DEBE devolver al menos 3 resultados con los filtros por defecto.
+- **AC-5.6** CUANDO el visitante entra a la demo sin haber buscado, el sistema DEBE ofrecer búsquedas de ejemplo, entre ellas "tutorial de dibujo digital" y "alguien jugando terror que charle tranqui"; cada búsqueda sugerida (de AC-5.5 o AC-5.6) DEBE devolver al menos 3 resultados con los filtros por defecto. Debajo de las sugerencias DEBE mostrar Nuevos streamers (US-7).
 - **AC-5.7** CUANDO el visitante toca un resultado, el sistema NO DEBE llevarlo a Twitch; DEBE aclarar que en la versión real el resultado abre el canal.
 
 #### US-6 — Filtrar resultados de la demo
@@ -281,7 +282,7 @@ Como responsable de Conetza quiero saber cuántas visitas, búsquedas y clics ha
   - miniaturas, avatares y portfolios ilustrados y propios, nunca tomados de Twitch ni fotos de personas reales;
   - incluyen al menos un stream marcado como contenido adulto, que NO DEBE aparecer en ninguna parte de la demo.
 - **NFR-8 · Twitch:** la demo NO DEBE mostrar la atribución "Datos de Twitch" ni dar a entender que los datos vienen de Twitch.
-- **NFR-9 · SEO:** la landing y la política tienen título, descripción y vista previa al compartir en redes, en español; las páginas de las demos NO DEBEN indexarse en buscadores.
+- **NFR-9 · SEO:** la landing y la política tienen título, descripción y vista previa al compartir en redes, en español; las páginas bajo `/demo` NO DEBEN indexarse en buscadores (el buscador de ejemplo es parte de la landing y sí se indexa).
 
 ## Preguntas abiertas
 

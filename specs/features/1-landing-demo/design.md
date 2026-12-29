@@ -12,11 +12,20 @@ created: 2026-12-24
 
 ## Resumen
 
-- **Páginas estáticas** en Next 16 (App Router): landing, política de privacidad y las dos demos, publicadas en **Vercel desde la entrega 1**.
+- **Páginas estáticas** en Next 16 (App Router): landing (con la demo del buscador adentro), política de privacidad y demo del área de creadores, publicadas en **Vercel desde la entrega 1**.
 - **Tres entregas publicables por separado** (ver "Entregas"): (1) landing, lista de espera, política y Discord, con la migración; (2) demo del buscador; (3) área de creadores.
 - **Demos 100 % en el navegador:** datos ficticios en módulos TypeScript y búsqueda, filtros y estado de sesión en memoria. No consultan la base ni Twitch.
 - **Escritura del lado del servidor de Next:** la lista de espera pasa por una Server Action y los eventos anónimos por un Route Handler (`POST /api/events`). Los dos leen la IP del request, la convierten en un hash con una clave que cambia cada día y llaman con la service key a dos funciones SQL (`join_waitlist`, `log_event`), cada una con su límite por IP.
 - **Reglas en la base:** esas funciones validan, deduplican, aplican el límite y descartan los intentos a los 10 minutos. El rol anónimo no tiene ningún permiso sobre esas tablas ni funciones.
+
+## Diseño visual
+
+Propuesta **F**, elegida el 2026-12-29: [prototipo](https://claude.ai/artifact/EWmWXjvLJsRCaRURkAz4er#artboard-Completa) (privado). Las medidas y colores salen de `docs/brand/README.md`.
+
+1. **Hero partido en dos lados de igual peso**, unidos por el nodo del logo: "Hoy tengo ganas de ver…" y "Conectá con creadores.". Cada lado tiene tres opciones, una escena con la etiqueta "Ejemplo" y el enlace a su demo ("Probar el buscador", "Probar la demo de creadores") o "Muy pronto". En celular los lados se apilan, la escena pasa a miniatura, y no van las líneas descriptivas ni "Pasar".
+2. **Lista de espera** (primario, el único de la página) **y Discord** (secundario), visibles sin scroll en 360 × 640.
+3. **Buscador** (`#buscador`): aviso de demo, campo, sugerencias, filtros y resultados; sin búsqueda, Nuevos streamers.
+4. **Pie.**
 
 ## Decisiones de este design
 
@@ -37,15 +46,15 @@ La feature se publica en tres entregas. Cada una se despliega en producción en 
 
 | | Entrega 1 — Landing y lista de espera | Entrega 2 — Demo del buscador | Entrega 3 — Área de creadores |
 |---|---|---|---|
-| **Qué se publica** | Landing, formulario de lista de espera, política de privacidad, botón del Discord, eventos de visita y clic | `/demo/buscador` y `/demo/buscador/nuevos`, "Reclamá tu canal" | `/demo/creadores/…` con las seis secciones y "Próximamente" |
+| **Qué se publica** | Landing, formulario de lista de espera, política de privacidad, botón del Discord, eventos de visita y clic | Buscador y Nuevos streamers en la landing (`/#buscador`), "Reclamá tu canal" | `/demo/creadores/…` con las seis secciones y "Próximamente" |
 | **Historias** | US-1, US-2, US-3, US-4, US-17 (visitas y clics) | US-5, US-6, US-7, US-8, US-17 (búsquedas del buscador) | US-9 a US-16, US-17 (búsquedas de collab y artistas) |
-| **AC** | AC-1.1, AC-1.3, AC-1.4 · AC-2.1 a AC-2.13 · AC-3.1 a AC-3.3 · AC-4.1 a AC-4.3 · AC-17.1, AC-17.2, AC-17.4 a AC-17.7 | AC-1.2 (acceso al buscador) · AC-5.1 a AC-5.7 · AC-6.1 a AC-6.3 · AC-7.1 a AC-7.4 · AC-8.1 a AC-8.6 · AC-17.3 (buscador) | AC-1.2 (acceso al área de creadores) · AC-9.1 a AC-16.2 · AC-17.3 (collab y artistas) |
-| **NFR** | NFR-1 a NFR-6, NFR-9 (landing y política) | NFR-7, NFR-8, NFR-9 (noindex de la demo) | NFR-3 (swipe con botones), NFR-7 |
+| **AC** | AC-1.1, AC-1.3 a AC-1.5 · AC-2.1 a AC-2.13 · AC-3.1 a AC-3.3 · AC-4.1 a AC-4.3 · AC-17.1, AC-17.2, AC-17.4 a AC-17.7 | AC-1.2 (buscador en la landing y su enlace) · AC-5.1 a AC-5.7 · AC-6.1 a AC-6.3 · AC-7.1 a AC-7.4 · AC-8.1 a AC-8.6 · AC-17.3 (buscador) | AC-1.2 (enlace al área de creadores) · AC-9.1 a AC-16.2 · AC-17.3 (collab y artistas) |
+| **NFR** | NFR-1 a NFR-6, NFR-9 (landing y política) | NFR-7, NFR-8 | NFR-3 (swipe con botones), NFR-7, NFR-9 (noindex de `/demo`) |
 | **Área `db`** | Migración completa: `waitlist`, `events`, `rate_limit_hits`, funciones, permisos y jobs | — | — |
 | **Área `web`** | Tokens y estilo base, landing, diálogo de lista de espera, `/privacidad`, `/api/events`, test del bundle | `demo/data` y `demo/lib` del buscador, `StreamCard`, filtros | Datos de creadores, `CreatorDemoProvider`, perfiles, swipe, momento de conexión, muro, comunidad |
 | **Para publicar** | Tests de la entrega en verde, variables cargadas en Vercel, Lighthouse móvil ≤ 2,5 s | Tests en verde, revisión manual de nombres en Twitch | Tests en verde, revisión manual de nombres en Twitch |
 
-- **AC-1.2 se completa por partes:** en la entrega 1 la sección de accesos a las demos no se muestra; la 2 la agrega con el buscador y la 3 suma el área de creadores.
+- **AC-1.2 se completa por partes:** en la entrega 1 los dos lados del hero muestran "Muy pronto"; la 2 suma el buscador debajo del hero y su enlace, y la 3 el enlace al área de creadores.
 - **La migración va entera en la entrega 1** porque las entregas 2 y 3 solo agregan eventos de búsqueda, que ya admite `log_event`.
 
 ## Componentes y archivos afectados
@@ -58,11 +67,9 @@ La feature se publica en tres entregas. Cada una se despliega en producción en 
 | `scripts/sync-tokens.mjs` | nuevo | Lee `../docs/brand/tokens.json` (layout local) y regenera `tokens.css`. Se corre a mano cuando cambia la guía; el resultado se commitea |
 | `src/app/globals.css` | modificado | Importa `tokens.css`; quita los 3 tokens sueltos actuales; base de `body` con `bg`/`ink`/`sans`; foco con el anillo `focus` |
 | `src/app/layout.tsx` | modificado | Metadata por defecto (título, descripción, Open Graph en español); `WaitlistProvider` y `PageViewTracker` globales |
-| `src/app/page.tsx` | modificado | Landing: hero, accesos a las demos, pie |
+| `src/app/page.tsx` | modificado | Landing: hero, buscador (entrega 2), pie |
 | `src/app/privacidad/page.tsx` | nuevo | Política de privacidad de Fase 0 (AC-3.x) |
 | `src/app/demo/layout.tsx` | nuevo | `robots: { index: false, follow: false }` (NFR-9) y `DemoBanner` |
-| `src/app/demo/buscador/page.tsx` | nuevo | Demo del buscador |
-| `src/app/demo/buscador/nuevos/page.tsx` | nuevo | Nuevos streamers |
 | `src/app/demo/creadores/layout.tsx` | nuevo | `CreatorDemoProvider`, menú y "Próximamente" |
 | `src/app/demo/creadores/page.tsx` | nuevo | Inicio (muro) |
 | `src/app/demo/creadores/perfil/[slug]/page.tsx` | nuevo | Perfil (`yo` = creador de prueba); `notFound()` si el slug no existe |
@@ -73,9 +80,9 @@ La feature se publica en tres entregas. Cada una se despliega en producción en 
 | `src/app/api/events/route.ts` | nuevo | `POST`: valida el cuerpo con `sanitize`, calcula el hash de la IP, llama a `log_event` y responde siempre `204` |
 | `src/lib/policy.ts` | nuevo | `PRIVACY_POLICY_VERSION` (fecha de vigencia): la usan la página `/privacidad` y la Server Action; el formulario no la envía |
 | `scripts/check-client-bundle.mjs` | nuevo | Después de `next build`, busca en `.next/static/` el valor de `SUPABASE_SERVICE_ROLE_KEY` y de `IP_HASH_SECRET` (y sus nombres); falla si aparecen |
-| `src/components/landing/*` | nuevo | `Hero`, `DemoAccess`, `SiteFooter`, `DiscordButton` |
+| `src/components/landing/*` | nuevo | `Hero`, `HeroExamples` (cliente: opciones y escenas de los dos lados), `SiteFooter`, `DiscordButton` |
 | `src/components/waitlist/*` | nuevo | `WaitlistProvider` (`openWaitlist(reason)`), `WaitlistDialog` (`<dialog>` nativo), `WaitlistForm` |
-| `src/components/demo/*` | nuevo | `DemoBanner`, `SearchBar`, `FilterChips`, `StreamCard`, `CreatorProfileCard`, `SwipeDeck`, `ConnectedMoment`, `Toast`, `PostCard`, `MilestonePost`, `PortfolioGrid`, `CommunityCard`, `ComingSoon`, `EmptyState` |
+| `src/components/demo/*` | nuevo | `DemoBanner`, `SearchDemo` (sección `#buscador` de la landing), `SearchBar`, `FilterChips`, `StreamCard`, `CreatorProfileCard`, `SwipeDeck`, `ConnectedMoment`, `Toast`, `PostCard`, `MilestonePost`, `PortfolioGrid`, `CommunityCard`, `ComingSoon`, `EmptyState` |
 | `src/components/analytics/PageViewTracker.tsx` | nuevo | Evento de visita al cargar y al cambiar de ruta (`usePathname`) |
 | `src/demo/types.ts` | nuevo | `Stream`, `Channel`, `Category`, `Creator`, `Post`, `Goal`, `Badge`, `Community` |
 | `src/demo/data/*.ts` | nuevo | Datos ficticios: streams, categorías, creadores, posts, comunidad, metas y emblemas, sugerencias |
@@ -346,7 +353,7 @@ Eventos: `PageViewTracker`, `SearchBar` y los botones llaman a `track(...)`, que
   - Nada se desborda a lo ancho en 320 px (NFR-1).
   - Swipe con teclado hasta "¡Se conectaron!".
   - Al recargar, la demo vuelve a los datos iniciales (AC-9.5).
-  - Las páginas de demo tienen `noindex` (NFR-9).
+  - Las páginas bajo `/demo` tienen `noindex` (NFR-9).
   - `/demo/creadores/no-existe`, `/demo/creadores/perfil/no-existe` y `/demo/creadores/proximamente/no-existe` muestran el "No encontrado" de la demo (AC-9.6).
 - **Manual antes de publicar:**
   - Lighthouse móvil con LCP ≤ 2,5 s (NFR-2).
@@ -401,9 +408,10 @@ Eventos: `PageViewTracker`, `SearchBar` y los botones llaman a `track(...)`, que
 | AC | Dónde se resuelve |
 |----|-------------------|
 | AC-1.1 | `Hero` y `DiscordButton` (con "Buscá tu collab") en `app/page.tsx` · E2E 360 × 640 · entrega 1 |
-| AC-1.2 | `DemoAccess`: buscador en la entrega 2, área de creadores en la 3 |
+| AC-1.2 | `SearchDemo` en `app/page.tsx` y su enlace en `Hero` (entrega 2); enlace al área de creadores (entrega 3); antes, "Muy pronto" |
 | AC-1.3 | Textos de la UI y de los datos · test de palabras prohibidas |
 | AC-1.4 | `SiteFooter` en la landing, `app/demo/layout.tsx` y `app/privacidad` |
+| AC-1.5 | `HeroExamples` · tests de componente · entrega 1 |
 | AC-2.1, AC-2.2, AC-2.3 | `WaitlistForm` |
 | AC-2.4 | `lib/validation/waitlist.ts` + validación en `join_waitlist` |
 | AC-2.5 | `join_waitlist` (`consent_at`, `policy_version`, `reason`) + confirmación con `DiscordButton` |
@@ -417,13 +425,13 @@ Eventos: `PageViewTracker`, `SearchBar` y los botones llaman a `track(...)`, que
 | AC-3.1, AC-3.2 | `app/privacidad/page.tsx` (con el cambio propuesto a AC-3.2 sobre los registros del hosting) |
 | AC-3.3 | `lib/policy.ts` (`PRIVACY_POLICY_VERSION`), usada por la página y agregada por la Server Action; la base rechaza fechas futuras |
 | AC-4.1, AC-4.2, AC-4.3 | `DiscordButton` (`target="_blank"`, `rel="noopener"`) + `DISCORD_INVITE_URL` |
-| AC-5.1 | `DemoBanner` en `app/demo/layout.tsx` |
+| AC-5.1 | `DemoBanner` en `SearchDemo` · E2E 360 × 640 |
 | AC-5.2, AC-5.4 | `demo/lib` (`normalize`, `matchFields`, `searchStreams`) + `config.ts` (palabras vacías) |
 | AC-5.3 | `StreamCard` |
 | AC-5.5, AC-5.6 | `data/suggestions.ts` + `EmptyState` · invariante de 3 o más resultados |
 | AC-5.7 | `onSelect` de `StreamCard` → `Toast` con la aclaración |
 | AC-6.1, AC-6.2, AC-6.3 | `FilterChips` + parámetros de `searchStreams` |
-| AC-7.1, AC-7.2, AC-7.3, AC-7.4 | `app/demo/buscador/nuevos` + `newStreamers` + `shuffle` + `EmptyState` |
+| AC-7.1, AC-7.2, AC-7.3, AC-7.4 | `SearchDemo` (estado sin búsqueda) + `newStreamers` + `shuffle` + `EmptyState` |
 | AC-8.1, AC-8.2, AC-8.3, AC-8.4 | Botón "Reclamá tu canal" → `openWaitlist('reclamar_canal')`; `WaitlistDialog` muestra la aclaración; el motivo va ligado a la Server Action |
 | AC-8.5 | Validación compartida + `check` de la tabla |
 | AC-8.6 | `unique (email_normalized, reason)` |

@@ -109,9 +109,16 @@ created: 2026-12-24
 - [ ] **T13** — Landing: hero, botón del Discord, pie y metadata (Dieeid10/conetza-web#9)
   - Área: web
   - Archivos: `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/landing/{Hero,SiteFooter,DiscordButton}.tsx`, `public/og.png`, `src/__tests__/copy.test.ts`
-  - Hecho cuando: el hero muestra la propuesta de valor, "Anotate en la lista de espera" (primario) y, si hay `DISCORD_INVITE_URL`, el botón del Discord con "Buscá tu collab" que abre en pestaña nueva; sin la variable no aparece nada del Discord (test); el pie enlaza la política y aclara 18+; título, descripción y Open Graph en español; `copy.test.ts` falla con "chico", "pequeño", "bajo rendimiento", "like", "match" o "Datos de Twitch" como palabras completas en texto de JSX.
+  - Hecho cuando: el hero sigue la propuesta F del design, con sus dos lados y el primer ejemplo de cada uno, fijo y con la etiqueta "Ejemplo", y "Muy pronto" en ambos; muestra "Anotate en la lista de espera" (primario) y, si hay `DISCORD_INVITE_URL`, el botón del Discord con "Buscá tu collab" que abre en pestaña nueva; sin la variable no aparece nada del Discord (test); el pie enlaza la política y aclara 18+; título, descripción y Open Graph en español; `copy.test.ts` falla con "chico", "pequeño", "bajo rendimiento", "like", "match" o "Datos de Twitch" como palabras completas en texto de JSX.
   - Depende: T5, T10
   - Cubre: AC-1.1, AC-1.3, AC-1.4, AC-4.1, AC-4.2, AC-4.3, NFR-9
+
+- [ ] **T13b** — Landing: ejemplos interactivos del hero (Dieeid10/conetza-web#22)
+  - Área: web
+  - Archivos: `src/components/landing/HeroExamples.tsx`, tests de componente
+  - Hecho cuando: cada lado del hero deja elegir entre sus tres ejemplos (carpintería, dibujo y terror; collab, artistas y Mi camino), todos con la etiqueta "Ejemplo"; "Conectar" muestra "¡Se conectaron!", "Pasar" (solo en escritorio) muestra otro perfil y "Celebrar" se marca y desmarca; todo funciona con teclado; ningún ejemplo guarda datos ni registra eventos (test); en 360 × 640 los botones de la lista de espera y del Discord siguen visibles sin scroll con cualquier ejemplo elegido.
+  - Depende: T13
+  - Cubre: AC-1.5, NFR-3
 
 - [ ] **T14** — Página `/privacidad` (Dieeid10/conetza-web#10)
   - Área: web
@@ -124,7 +131,7 @@ created: 2026-12-24
   - Área: web
   - Archivos: `playwright.config.ts`, `e2e/landing.spec.ts`, `package.json`
   - Hecho cuando: contra la base local, en 360 × 640 el hero muestra la propuesta y los botones sin scroll; en 320 px no hay scroll horizontal en la landing ni en la política; una inscripción válida muestra la confirmación y una repetida muestra la misma confirmación sin duplicar.
-  - Depende: T13, T14, T3
+  - Depende: T13, T13b, T14, T3
   - Cubre: AC-1.1, AC-2.6, NFR-1
 
 ## Fase 5 — Publicación y verificación de la entrega 1
@@ -186,24 +193,24 @@ created: 2026-12-24
   - Depende: T5, T11, T19
   - Cubre: AC-5.1, AC-5.3, AC-5.5, AC-5.7, AC-6.1, AC-17.3, NFR-8
 
-- [ ] **T23** — Layout de la demo y página `/demo/buscador`
+- [ ] **T23** — Sección del buscador en la landing
   - Área: web
-  - Archivos: `src/app/demo/layout.tsx`, `src/app/demo/buscador/page.tsx`
-  - Hecho cuando: `robots` noindex en todo `/demo`; aviso de demo y pie en cada pantalla; la página ofrece sugerencias sin haber buscado, resultados con filtros y "Reclamá tu canal" (secundario) que abre el formulario con `reclamar_canal` y registra el clic.
-  - Depende: T10, T20, T22
-  - Cubre: AC-1.4, AC-5.1, AC-5.2, AC-5.5, AC-5.6, AC-6.2, AC-8.1, AC-8.2, AC-17.4, NFR-9
+  - Archivos: `src/components/demo/SearchDemo.tsx`, `src/app/page.tsx`
+  - Hecho cuando: `#buscador` es la primera sección después del hero, con el aviso de demo junto al título; ofrece sugerencias sin haber buscado, resultados con filtros y "Reclamá tu canal" (secundario) que abre el formulario con `reclamar_canal` y registra el clic.
+  - Depende: T10, T13, T20, T22
+  - Cubre: AC-1.2, AC-5.1, AC-5.2, AC-5.5, AC-5.6, AC-6.2, AC-8.1, AC-8.2, AC-17.4
 
-- [ ] **T24** — Página `/demo/buscador/nuevos`
+- [ ] **T24** — Nuevos streamers como estado inicial del buscador
   - Área: web
-  - Archivos: `src/app/demo/buscador/nuevos/page.tsx`
-  - Hecho cuando: muestra Nuevos streamers en orden aleatorio calculado en el navegador después de montar (sin diferencia de hidratación), con filtro por categoría y búsqueda; sin canales, avisa y ofrece quitar el filtro.
+  - Archivos: `src/components/demo/SearchDemo.tsx`
+  - Hecho cuando: sin búsqueda, la sección muestra Nuevos streamers debajo de las sugerencias, en orden aleatorio calculado en el navegador después de montar (sin diferencia de hidratación), con filtro por categoría y combinable con la búsqueda; sin canales, avisa y ofrece quitar el filtro.
   - Depende: T23
-  - Cubre: AC-7.1, AC-7.2, AC-7.3, AC-7.4
+  - Cubre: AC-5.6, AC-7.1, AC-7.2, AC-7.3, AC-7.4
 
-- [ ] **T25** — Acceso a la demo del buscador en la landing
+- [ ] **T25** — Enlace al buscador en el hero
   - Área: web
-  - Archivos: `src/components/landing/DemoAccess.tsx`, `src/app/page.tsx`
-  - Hecho cuando: la primera sección después del hero muestra el acceso a la demo del buscador.
+  - Archivos: `src/components/landing/Hero.tsx`
+  - Hecho cuando: el lado de ver muestra "Probar el buscador", que baja a `#buscador`, en lugar de "Muy pronto"; el otro lado sigue con "Muy pronto".
   - Depende: T23
   - Cubre: AC-1.2
 
@@ -212,9 +219,9 @@ created: 2026-12-24
 - [ ] **T26** — E2E de la entrega 2
   - Área: web
   - Archivos: `e2e/search-demo.spec.ts`
-  - Hecho cuando: en 360 × 640 el aviso de demo se ve sin scroll en `/demo/buscador` y `/demo/buscador/nuevos`; búsqueda, filtros y estado vacío funcionan; "Reclamá tu canal" abre el formulario con la aclaración y el usuario de Twitch obligatorio; las páginas de demo tienen `noindex`; en 320 px no hay scroll horizontal.
+  - Hecho cuando: en 360 × 640 tocar "Probar el buscador" deja el aviso de demo a la vista; búsqueda, filtros y estado vacío funcionan; "Reclamá tu canal" abre el formulario con la aclaración y el usuario de Twitch obligatorio; en 320 px no hay scroll horizontal.
   - Depende: T24, T25
-  - Cubre: AC-5.1, AC-8.2, AC-8.5, NFR-1, NFR-9
+  - Cubre: AC-5.1, AC-8.2, AC-8.5, NFR-1
 
 - [ ] **T27** — Verificación y publicación de la entrega 2
   - Área: web
@@ -261,10 +268,10 @@ created: 2026-12-24
 
 - [ ] **T32** — Layout del área, menú, "Próximamente" y "No encontrado"
   - Área: web
-  - Archivos: `src/app/demo/creadores/layout.tsx`, `src/app/demo/creadores/proximamente/[seccion]/page.tsx`, `src/app/demo/creadores/not-found.tsx`, `src/app/demo/creadores/[...rest]/page.tsx`, `src/components/demo/ComingSoon.tsx`
-  - Hecho cuando: el área abre con la sesión del creador de prueba, sin login; aviso de demo con acceso a la lista de espera en todas sus pantallas; menú con las seis secciones y las siete "Próximamente" con su línea; cada "Próximamente" muestra su explicación y la lista de espera; secciones, perfiles o direcciones inexistentes muestran el "No encontrado" de la demo con vuelta.
+  - Archivos: `src/app/demo/layout.tsx`, `src/app/demo/creadores/layout.tsx`, `src/app/demo/creadores/proximamente/[seccion]/page.tsx`, `src/app/demo/creadores/not-found.tsx`, `src/app/demo/creadores/[...rest]/page.tsx`, `src/components/demo/ComingSoon.tsx`
+  - Hecho cuando: `robots` noindex y pie en todo `/demo`; el área abre con la sesión del creador de prueba, sin login; aviso de demo con acceso a la lista de espera en todas sus pantallas; menú con las seis secciones y las siete "Próximamente" con su línea; cada "Próximamente" muestra su explicación y la lista de espera; secciones, perfiles o direcciones inexistentes muestran el "No encontrado" de la demo con vuelta.
   - Depende: T23, T30
-  - Cubre: AC-9.1, AC-9.2, AC-9.3, AC-9.6, AC-16.1, AC-16.2
+  - Cubre: AC-1.4, AC-9.1, AC-9.2, AC-9.3, AC-9.6, AC-16.1, AC-16.2, NFR-9
 
 - [ ] **T33** — Inicio: muro y publicar
   - Área: web
@@ -315,10 +322,10 @@ created: 2026-12-24
   - Depende: T33
   - Cubre: AC-15.1, AC-15.2, AC-9.4, AC-9.5
 
-- [ ] **T40** — Acceso al área de creadores en la landing
+- [ ] **T40** — Enlace al área de creadores en el hero
   - Área: web
-  - Archivos: `src/components/landing/DemoAccess.tsx`
-  - Hecho cuando: la sección después del hero muestra los accesos a las dos demos.
+  - Archivos: `src/components/landing/Hero.tsx`
+  - Hecho cuando: el lado de conectar muestra "Probar la demo de creadores", que abre `/demo/creadores`, en lugar de "Muy pronto".
   - Depende: T32
   - Cubre: AC-1.2
 
@@ -327,9 +334,9 @@ created: 2026-12-24
 - [ ] **T41** — E2E de la entrega 3
   - Área: web
   - Archivos: `e2e/creators-demo.spec.ts`
-  - Hecho cuando: en 360 × 640 el aviso de demo se ve sin scroll en el área; swipe con teclado hasta "¡Se conectaron!"; acciones que se conservan al navegar y se pierden al recargar; `/demo/creadores/no-existe`, `/demo/creadores/perfil/no-existe` y `/demo/creadores/proximamente/no-existe` muestran el "No encontrado" de la demo; en 320 px no hay scroll horizontal.
+  - Hecho cuando: en 360 × 640 el aviso de demo se ve sin scroll en el área; swipe con teclado hasta "¡Se conectaron!"; acciones que se conservan al navegar y se pierden al recargar; `/demo/creadores/no-existe`, `/demo/creadores/perfil/no-existe` y `/demo/creadores/proximamente/no-existe` muestran el "No encontrado" de la demo; las páginas de demo tienen `noindex`; en 320 px no hay scroll horizontal.
   - Depende: T36, T37, T38, T39, T40
-  - Cubre: AC-9.2, AC-9.5, AC-9.6, AC-12.5, NFR-1, NFR-3
+  - Cubre: AC-9.2, AC-9.5, AC-9.6, AC-12.5, NFR-1, NFR-3, NFR-9
 
 - [ ] **T42** — Verificación y publicación de la entrega 3
   - Área: web
@@ -343,9 +350,10 @@ created: 2026-12-24
 | AC | Tareas |
 |----|--------|
 | AC-1.1 | T13, T15 |
-| AC-1.2 | T25, T40 |
+| AC-1.2 | T23, T25, T40 |
 | AC-1.3 | T13, T18 |
-| AC-1.4 | T13, T14, T23 |
+| AC-1.4 | T13, T14, T32 |
+| AC-1.5 | T13b |
 | AC-2.1 | T10 |
 | AC-2.2 | T10 |
 | AC-2.3 | T8, T10 |
@@ -370,7 +378,7 @@ created: 2026-12-24
 | AC-5.3 | T22 |
 | AC-5.4 | T19 |
 | AC-5.5 | T22, T23 |
-| AC-5.6 | T19, T23 |
+| AC-5.6 | T19, T23, T24 |
 | AC-5.7 | T22 |
 | AC-6.1 | T19, T22 |
 | AC-6.2 | T19, T23 |
@@ -427,10 +435,10 @@ created: 2026-12-24
 | AC-17.7 | T4 |
 | NFR-1 | T15, T26, T41 |
 | NFR-2 | T17 |
-| NFR-3 | T10, T17, T21, T31, T36, T41, T42 |
+| NFR-3 | T10, T13b, T17, T21, T31, T36, T41, T42 |
 | NFR-4 | T6, T11, T16 |
 | NFR-5 | T1, T2, T4, T6, T7 |
 | NFR-6 | T5 |
 | NFR-7 | T18, T19, T21, T27, T28, T31, T42 |
 | NFR-8 | T18, T22 |
-| NFR-9 | T13, T14, T23, T26 |
+| NFR-9 | T13, T14, T32, T41 |
