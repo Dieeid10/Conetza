@@ -55,7 +55,7 @@ created: 2026-12-24
   - Hecho cuando: el script regenera `tokens.css` desde `../docs/brand/tokens.json` con la traducción del design (valores `dark`, defaults de Tailwind reseteados, bloque aparte con borde 1 px, foco 2 px y ancho 420 px); `globals.css` lo importa y usa `bg`/`ink`/`font-sans` y el anillo `focus`; el test falla si hay hex, `rgb(` o `px` en `src/app` o `src/components` fuera de `tokens.css`.
   - Cubre: NFR-6
 
-- [ ] **T6** — Lectura y hash de la IP, cliente de Supabase de servidor y variables de entorno (Dieeid10/conetza-web#2)
+- [x] **T6** — Lectura y hash de la IP, cliente de Supabase de servidor y variables de entorno (Dieeid10/conetza-web#2)
   - Área: web
   - Archivos: `src/server/client-ip.ts`, `src/server/ip-hash.ts`, `src/lib/supabase/server.ts`, `.env.example`, `package.json` (`@supabase/supabase-js`, `server-only`), tests unitarios
   - Hecho cuando: `getClientIp` usa `x-forwarded-for` por defecto, respeta `CLIENT_IP_HEADER`, toma la primera IP, normaliza IPv6 a /64 y devuelve `'local'` sin header; `hashIp` es estable en el día, cambia al día siguiente y nunca devuelve la IP; los tres módulos importan `server-only`; `.env.example` documenta las variables nuevas.
