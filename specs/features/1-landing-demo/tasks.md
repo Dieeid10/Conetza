@@ -83,7 +83,7 @@ created: 2026-12-24
   - Depende: T2, T6, T8
   - Cubre: AC-2.5, AC-2.6, AC-2.8, AC-2.11, AC-3.3, AC-8.3, AC-8.4
 
-- [ ] **T10** — Diálogo y formulario de la lista de espera (Dieeid10/conetza-web#6)
+- [x] **T10** — Diálogo y formulario de la lista de espera (Dieeid10/conetza-web#6)
   - Área: web
   - Archivos: `src/components/waitlist/{WaitlistProvider,WaitlistDialog,WaitlistForm}.tsx`, tests de componente
   - Hecho cuando: `<dialog>` nativo con `openWaitlist(reason)`; campos email, rol (las 6 opciones de AC-2.1) y usuario de Twitch; casilla sin marcar con el texto y el enlace exactos; no envía sin la casilla ni con errores, que se marcan por campo; botón deshabilitado mientras envía; conserva lo escrito ante error; campo trampa `website` oculto, fuera del teclado y del lector de pantalla; con `reclamar_canal` muestra la aclaración; confirmación con invitación al Discord si hay URL; mensaje de "reintentá más tarde"; sin captcha; operable con teclado.
