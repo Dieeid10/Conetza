@@ -57,7 +57,7 @@ Como creador o viewer mayor de 18 quiero dejar mis datos para enterarme cuando l
 **Criterios de aceptación**
 
 - **AC-2.1** CUANDO el visitante abre el formulario de la lista de espera, el sistema DEBE pedir email (obligatorio), rol (obligatorio, uno de: streamer, VTuber, artista 2D/3D/rigger/animador, editor, creador de widgets/alertas, viewer) y usuario de Twitch (opcional).
-- **AC-2.2** El sistema DEBE mostrar una casilla, sin marcar por defecto, con el texto "Tengo 18 años o más y acepto la política de privacidad", donde "política de privacidad" enlaza a esa página.
+- **AC-2.2** El sistema DEBE mostrar una casilla, sin marcar por defecto, con el texto "Tengo 18 años o más y acepto la política de privacidad", donde "política de privacidad" abre su texto completo en una ventana sobre el formulario, sin perder lo escrito, y enlaza a esa página (AC-3.1).
 - **AC-2.3** SI la casilla no está marcada, el sistema NO DEBE enviar la inscripción.
 - **AC-2.4** SI el email (sin espacios al inicio ni al final) no tiene un formato válido o supera los 254 caracteres, falta el rol, o el usuario de Twitch no tiene entre 4 y 25 caracteres de letras, números o guion bajo, el sistema DEBE indicar el campo con el error y NO DEBE enviar la inscripción. Una "@" inicial en el usuario de Twitch se quita antes de validar.
 - **AC-2.5** CUANDO la inscripción es válida, el sistema DEBE guardarla con su motivo (US-8), la fecha y hora del consentimiento y la fecha de vigencia de la política aceptada (AC-3.3), y mostrar un mensaje de confirmación con, si el enlace está configurado, la invitación al Discord de Conetza.

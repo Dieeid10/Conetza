@@ -68,7 +68,7 @@ created: 2026-12-24
   - Depende: T6
   - Cubre: NFR-5
 
-- [ ] **T8** — Validación compartida de la lista de espera y versión de la política (Dieeid10/conetza-web#4)
+- [x] **T8** — Validación compartida de la lista de espera y versión de la política (Dieeid10/conetza-web#4)
   - Área: web
   - Archivos: `src/lib/validation/waitlist.ts`, `src/lib/policy.ts`, tests unitarios
   - Hecho cuando: las reglas son las del paso 5 y 6 de `join_waitlist` (misma expresión regular de email, 254 caracteres, usuario de Twitch de 4 a 25 caracteres de letras, números o guion bajo, "@" inicial quitada, `''` → `null`, obligatorio con `reclamar_canal`, casilla obligatoria) y devuelve los `WaitlistField` que fallan; `PRIVACY_POLICY_VERSION` exportada.
@@ -76,7 +76,7 @@ created: 2026-12-24
 
 ## Fase 3 — Lista de espera y eventos
 
-- [ ] **T9** — Server Action `submitWaitlist` (Dieeid10/conetza-web#5)
+- [x] **T9** — Server Action `submitWaitlist` (Dieeid10/conetza-web#5)
   - Área: web
   - Archivos: `src/server/actions/waitlist.ts`, test unitario con el cliente de Supabase simulado
   - Hecho cuando: recibe el motivo ligado (no desde el formulario), agrega `PRIVACY_POLICY_VERSION` y el hash de la IP, convierte la casilla en `p_consent`, llama a `join_waitlist` y devuelve `ok`, `invalid` (con los campos y lo escrito), `rate_limited` o `error` (con lo escrito) según el design; nunca expone el error de la base.
@@ -86,7 +86,7 @@ created: 2026-12-24
 - [ ] **T10** — Diálogo y formulario de la lista de espera (Dieeid10/conetza-web#6)
   - Área: web
   - Archivos: `src/components/waitlist/{WaitlistProvider,WaitlistDialog,WaitlistForm}.tsx`, tests de componente
-  - Hecho cuando: `<dialog>` nativo con `openWaitlist(reason)`; campos email, rol (las 7 opciones de AC-2.1) y usuario de Twitch; casilla sin marcar con el texto y el enlace exactos; no envía sin la casilla ni con errores, que se marcan por campo; botón deshabilitado mientras envía; conserva lo escrito ante error; campo trampa `website` oculto, fuera del teclado y del lector de pantalla; con `reclamar_canal` muestra la aclaración; confirmación con invitación al Discord si hay URL; mensaje de "reintentá más tarde"; sin captcha; operable con teclado.
+  - Hecho cuando: `<dialog>` nativo con `openWaitlist(reason)`; campos email, rol (las 6 opciones de AC-2.1) y usuario de Twitch; casilla sin marcar con el texto y el enlace exactos; no envía sin la casilla ni con errores, que se marcan por campo; botón deshabilitado mientras envía; conserva lo escrito ante error; campo trampa `website` oculto, fuera del teclado y del lector de pantalla; con `reclamar_canal` muestra la aclaración; confirmación con invitación al Discord si hay URL; mensaje de "reintentá más tarde"; sin captcha; operable con teclado.
   - Depende: T5, T9
   - Cubre: AC-2.1, AC-2.2, AC-2.3, AC-2.4, AC-2.5, AC-2.7, AC-2.8, AC-2.10, AC-2.11, AC-2.13, AC-8.2, AC-8.4, NFR-3
 
