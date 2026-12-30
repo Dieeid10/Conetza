@@ -352,7 +352,7 @@ Eventos: `PageViewTracker`, `SearchBar` y los botones llaman a `track(...)`, que
   - `join_waitlist`: deduplica sin distinguir mayúsculas y por motivo, guarda motivos distintos como inscripciones separadas, exige el usuario de Twitch en `reclamar_canal`, rechaza campos inválidos, no guarda nada con el campo trampa, rechaza el 6.º intento en 10 minutos y la purga borra los intentos viejos.
   - `log_event`: rechaza nombres, claves y largos fuera de la lista, reemplaza los emails y descarta en silencio pasado el límite por IP.
   - Ninguna tabla tiene una columna de IP.
-- **E2E (Playwright, `web`, contra la base local):**
+- **E2E (Playwright, `web`, contra una base descartable):** corre en el CI de `conetza-web`, que levanta Supabase con las migraciones de `main` de `conetza-supabase`. Se niega a correr si la URL de la base no es local, para no escribir nunca en la real.
   - En 360 × 640, el hero muestra la propuesta y los botones sin scroll (AC-1.1), y el aviso de demo aparece sin scroll (AC-5.1, AC-9.2).
   - Inscripción completa y duplicada.
   - Nada se desborda a lo ancho en 320 px (NFR-1).

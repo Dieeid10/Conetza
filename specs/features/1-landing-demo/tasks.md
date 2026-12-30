@@ -120,7 +120,7 @@ created: 2026-12-24
   - Depende: T13
   - Cubre: AC-1.5, NFR-3, NFR-7
 
-- [ ] **T14** — Página `/privacidad` (Dieeid10/conetza-web#10)
+- [x] **T14** — Página `/privacidad` (Dieeid10/conetza-web#10)
   - Área: web
   - Archivos: `src/app/privacidad/page.tsx`
   - Hecho cuando: contiene cada punto de AC-3.2 (incluidos los registros técnicos de Vercel con su retención), la fecha de vigencia desde `PRIVACY_POLICY_VERSION` y la aclaración de versión de la etapa de validación; tiene el pie, metadata y vista previa en español; el formulario la enlaza.
@@ -129,8 +129,8 @@ created: 2026-12-24
 
 - [ ] **T15** — Playwright y E2E de la entrega 1 (Dieeid10/conetza-web#11)
   - Área: web
-  - Archivos: `playwright.config.ts`, `e2e/landing.spec.ts`, `package.json`
-  - Hecho cuando: contra la base local, en 360 × 640 el hero muestra la propuesta y los botones sin scroll; en 320 px no hay scroll horizontal en la landing ni en la política; una inscripción válida muestra la confirmación y una repetida muestra la misma confirmación sin duplicar.
+  - Archivos: `playwright.config.ts`, `e2e/landing.spec.ts`, `package.json`, `vitest.config.mts`, `.github/workflows/ci.yml`
+  - Hecho cuando: en el CI de `conetza-web`, contra una base descartable con las migraciones de `main` de `conetza-supabase`, en 360 × 640 el hero muestra la propuesta y los botones sin scroll; en 320 px no hay scroll horizontal en la landing ni en la política; una inscripción válida muestra la confirmación y una repetida muestra la misma confirmación sin duplicar; las pruebas se niegan a correr contra una base que no sea local.
   - Depende: T13, T13b, T14, T3
   - Cubre: AC-1.1, AC-2.6, NFR-1
 
