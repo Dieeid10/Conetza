@@ -113,7 +113,7 @@ created: 2026-12-24
   - Depende: T5, T10
   - Cubre: AC-1.1, AC-1.3, AC-1.4, AC-4.1, AC-4.2, AC-4.3, NFR-9
 
-- [ ] **T13b** — Landing: ejemplos interactivos del hero (Dieeid10/conetza-web#22)
+- [x] **T13b** — Landing: ejemplos interactivos del hero (Dieeid10/conetza-web#22)
   - Área: web
   - Archivos: `src/components/landing/HeroExamples.tsx`, `src/components/landing/Hero.tsx`, `public/landing/*`, tests de componente
   - Hecho cuando: cada lado del hero deja elegir entre sus tres ejemplos (carpintería, dibujo y terror; collab, artistas y Mi camino), mostrados como las tarjetas de la propuesta G del design y todos con la etiqueta "Ejemplo"; sin foto se ve una ilustración propia, nunca "Falta foto", y las fotos usadas tienen su crédito en el pie; "Conectar" muestra "¡Se conectaron!", "Pasar" (solo en escritorio) muestra otro perfil y "Celebrar" se marca y desmarca; todo funciona con teclado; ningún ejemplo guarda datos ni registra eventos (test); en 360 × 640 los botones de la lista de espera y del Discord siguen visibles sin scroll con cualquier ejemplo elegido.
