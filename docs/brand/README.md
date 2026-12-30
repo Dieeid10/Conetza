@@ -133,6 +133,7 @@ Cada color de marca tiene un significado fijo en los dos lados del producto:
 
 - **Íconos:** de línea, con trazo de 2 px y puntas redondeadas (estilo Lucide), en `ink` o `ink-muted`. A 20 px en la interfaz y 16 px en metadatos. Para "conectar", usar dos nodos unidos, no un corazón.
 - **Imágenes:** las protagonistas son las miniaturas y avatares reales de los creadores (desde el CDN de Twitch o subidos por ellos). No usar fotos de stock ni ilustraciones genéricas.
+  - **Excepción:** los datos de ejemplo de la demo pueden usar fotos con licencia libre, con su crédito y sin caras reconocibles, porque todavía no hay creadores reales.
 - **Atribución:** "Datos de Twitch" visible en cada página que muestra datos de Twitch.
 
 ## 8. Accesibilidad y bienestar

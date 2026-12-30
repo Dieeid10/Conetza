@@ -20,9 +20,9 @@ created: 2026-12-24
 
 ## Diseño visual
 
-Propuesta **F**, elegida el 2026-12-29: [prototipo](https://claude.ai/artifact/EWmWXjvLJsRCaRURkAz4er#artboard-Completa) (privado). Las medidas y colores salen de `docs/brand/README.md`.
+Propuesta **G**, elegida el 2026-12-30 en lugar de la F: [prototipo](https://claude.ai/artifact/EWmWXjvLJsRCaRURkAz4er#artboard-Tarjetas) (privado). Mantiene la estructura de la F y muestra los ejemplos como tarjetas de la app. Donde el prototipo y los requirements difieren (webcam, texto del botón del Discord), mandan los requirements. Las medidas y colores salen de `docs/brand/README.md`.
 
-1. **Hero partido en dos lados de igual peso**, unidos por el nodo del logo: "Hoy tengo ganas de ver…" y "Conectá con creadores.". Cada lado tiene tres opciones, una escena con la etiqueta "Ejemplo" y el enlace a su demo ("Probar el buscador", "Probar la demo de creadores") o "Muy pronto". En celular los lados se apilan, la escena pasa a miniatura, y no van las líneas descriptivas ni "Pasar".
+1. **Hero partido en dos lados de igual peso**, unidos por el nodo del logo: "Hoy tengo ganas de ver…" y "Conectá con creadores.". Cada lado tiene tres opciones, una tarjeta de la app con la etiqueta "Ejemplo" (de stream en ver; de perfil, portfolio o Mi camino en conectar) y el enlace a su demo ("Probar el buscador", "Probar la demo de creadores") o "Muy pronto". En celular los lados se apilan, la tarjeta pasa a una versión compacta, y no van las líneas descriptivas ni "Pasar".
 2. **Lista de espera** (primario, el único de la página) **y Discord** (secundario), visibles sin scroll en 360 × 640.
 3. **Buscador** (`#buscador`): aviso de demo, campo, sugerencias, filtros y resultados; sin búsqueda, Nuevos streamers.
 4. **Pie.**
@@ -80,7 +80,7 @@ La feature se publica en tres entregas. Cada una se despliega en producción en 
 | `src/app/api/events/route.ts` | nuevo | `POST`: valida el cuerpo con `sanitize`, calcula el hash de la IP, llama a `log_event` y responde siempre `204` |
 | `src/lib/policy.ts` | nuevo | `PRIVACY_POLICY_VERSION` (fecha de vigencia): la usan la página `/privacidad` y la Server Action; el formulario no la envía |
 | `scripts/check-client-bundle.mjs` | nuevo | Después de `next build`, busca en `.next/static/` el valor de `SUPABASE_SERVICE_ROLE_KEY` y de `IP_HASH_SECRET` (y sus nombres); falla si aparecen |
-| `src/components/landing/*` | nuevo | `Hero`, `HeroExamples` (cliente: opciones y escenas de los dos lados), `SiteFooter`, `DiscordButton` |
+| `src/components/landing/*` | nuevo | `Hero`, `HeroExamples` (cliente: opciones y tarjetas de los dos lados), `SiteFooter`, `DiscordButton` |
 | `src/components/waitlist/*` | nuevo | `WaitlistProvider` (`openWaitlist(reason)`), `WaitlistDialog` (`<dialog>` nativo), `WaitlistForm` |
 | `src/components/demo/*` | nuevo | `DemoBanner`, `SearchDemo` (sección `#buscador` de la landing), `SearchBar`, `FilterChips`, `StreamCard`, `CreatorProfileCard`, `SwipeDeck`, `ConnectedMoment`, `Toast`, `PostCard`, `MilestonePost`, `PortfolioGrid`, `CommunityCard`, `ComingSoon`, `EmptyState` |
 | `src/components/analytics/PageViewTracker.tsx` | nuevo | Evento de visita al cargar y al cambiar de ruta (`usePathname`) |
@@ -96,7 +96,7 @@ La feature se publica en tres entregas. Cada una se despliega en producción en 
 | `src/server/client-ip.ts` | nuevo | `import 'server-only'` · `getClientIp(headers)`: **única** función que lee la IP del request, desde el header que indica `CLIENT_IP_HEADER` (por defecto `x-forwarded-for`), y la normaliza |
 | `src/server/ip-hash.ts` | nuevo | `import 'server-only'` · `hashIp(ip)`: HMAC-SHA256 con la clave del día |
 | `src/lib/supabase/server.ts` | nuevo | `import 'server-only'` · cliente de `@supabase/supabase-js` con la service key |
-| `public/demo/*`, `public/og.png` | nuevo | Miniaturas, avatares y portfolios ilustrados y propios (SVG); imagen para compartir |
+| `public/demo/*`, `public/og.png` | nuevo | Fotos de ejemplo con su crédito, ilustraciones propias (SVG) e imagen para compartir |
 | `.env.example` | modificado | `NEXT_PUBLIC_SUPABASE_URL` (ya existe; el servidor la reusa), y solo de servidor: `SUPABASE_SERVICE_ROLE_KEY`, `IP_HASH_SECRET`, `DISCORD_INVITE_URL`, `CLIENT_IP_HEADER` |
 | `.github/workflows/ci.yml` | modificado | Suma `next build` con valores de prueba conocidos en las variables secretas y corre `check-client-bundle.mjs` |
 | `package.json` | modificado | `@supabase/supabase-js`, `server-only`; dev: `@playwright/test` |
@@ -278,6 +278,7 @@ Rigen las reglas comunes de `PROJECT.md` → **Estilo** (tokens en el `@theme`, 
 - **Tarjeta de stream (`StreamCard`):** según la guía. Miniatura 16:9 con `radius-md`, etiqueta EN VIVO (`live` + `on-coral`, `label`), avatar, canal, título en 2 líneas y metadatos en `ink-muted`.
   - **Chip NUEVO:** va dentro de la misma tarjeta (`teal` + `on-coral`), cuando el canal cumple los umbrales de Nuevos streamers. No es un componente aparte.
   - **Fuera de línea:** muestra "Fuera de línea" en lugar de viewers y tiempo en vivo, sin etiqueta EN VIVO.
+  - **Sobre la miniatura:** en vivo puede llevar un detalle de ejemplo: dos mensajes de chat, una meta con su avance o una alerta. Sin recuadro de webcam.
   - **Sin atribución:** no muestra "Datos de Twitch" (NFR-8).
 - **Tarjeta de perfil (`CreatorProfileCard`):** según la guía. `surface`, `radius-lg`, chips de tipo de conexión arriba, roles, categorías y una línea en `amber-text` con lo que tiene en común con el creador de prueba. La variante `swipe` muestra los campos de AC-12.4; la `full`, los de AC-11.1 con portfolio y emblemas.
 - **Momento de conexión (`ConnectedMoment`):** pantalla completa sobre `bg`, los dos avatares unidos por una línea `teal` con el logo como nodo, "¡Se conectaron!" en `h2`, lo que tienen en común y un solo botón, "Mandar mensaje".
@@ -286,7 +287,11 @@ Rigen las reglas comunes de `PROJECT.md` → **Estilo** (tokens en el `@theme`, 
 - **Respuestas a acciones (`Toast`):** "Listo, te avisamos si se conectan" y la aclaración de que la demo se pierde al recargar (AC-9.4), en una región `aria-live="polite"`.
 - **Swipe:** gesto de arrastre más botones Conectar (primario) y Pasar (secundario), operables con teclado. Nunca corazones ni cruces rojas. El mazo excluye al creador de prueba (AC-12.4).
 - **Comunidad:** el botón dice "Unirme" (AC-15.2), aunque la guía use "Sumarme": mandan los requirements.
-- **Imágenes:** miniaturas, avatares y portfolios son ilustraciones propias, una por canal o persona, hechas con la paleta (NFR-7); no iniciales sobre un fondo liso, para no caer en lo "genérico" que evita la guía (§7).
+- **Imágenes (NFR-7):**
+  - **Miniaturas:** foto real 16:9 con licencia libre o permiso, sin caras reconocibles. El archivo, el texto alternativo y el crédito van en los datos; los créditos se muestran en el pie.
+  - **Sin foto todavía:** se muestra una ilustración propia con la paleta. Sumar la foto es cambiar un dato, sin tocar componentes. Nunca se publica un hueco ni "Falta foto".
+  - **Avatares:** en el hero y en los canales del buscador, la inicial sobre un color de la paleta; en el área de creadores, ilustrados y propios.
+  - **Portfolio:** obras de artistas con su permiso y su crédito. Mientras falten, ilustraciones propias, sin presentarlas como obra de un artista real.
 
 ## Flujo
 
@@ -380,7 +385,7 @@ Eventos: `PageViewTracker`, `SearchBar` y los botones llaman a `track(...)`, que
 - **Doble opt-in:** la lista de espera guarda emails sin confirmar que sean de quien se anotó; un email ajeno o mal escrito recibiría el aviso del lanzamiento, y enviar en masa a direcciones no confirmadas daña la reputación del remitente → **antes del primer envío masivo**, cada inscripto recibe un mail de confirmación y solo se escribe a quienes confirmen. No es parte de esta feature (no envía mails); queda como condición previa del primer envío.
 - **La service key vive en el servidor de `web`** → `import 'server-only'` en los módulos que la usan, sin prefijo `NEXT_PUBLIC_`, y las funciones de la base validan igual.
 - **Diferencias de hidratación** por el orden aleatorio (AC-7.2) y la zona horaria (AC-12.2b) → se calculan en el navegador después de montar el componente y se muestra un estado neutro mientras tanto.
-- **Producir ilustraciones propias** para miniaturas, avatares y portfolio lleva tiempo → ilustraciones SVG simples con la paleta, una por canal o persona, que se pueden reemplazar sin tocar la lógica.
+- **Conseguir las fotos y los permisos** lleva tiempo → no bloquea el desarrollo: mientras falten se usan ilustraciones SVG simples con la paleta, reemplazables desde los datos. Ninguna foto se publica sin verificar su licencia y su crédito.
 - **`pg_cron` en local:** está en la imagen de Supabase; si no estuviera, la purga al inicio de cada llamada cubre el caso y el test de purga llama a la función directamente.
 - **Crecimiento de tablas:** `cron.job_run_details` se limpia con un job semanal; `events` queda acotado por el límite por IP y su retención se define en T-021.
 - **Next 16 cambia APIs** (`AGENTS.md` de `web`) → consultar `node_modules/next/dist/docs/` antes de usar Server Actions, `headers()` y metadata.

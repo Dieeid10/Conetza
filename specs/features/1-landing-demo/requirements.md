@@ -49,7 +49,7 @@ Como visitante quiero entender en segundos qué es Conetza y qué puedo hacer pa
 - **AC-1.2** La landing DEBE incluir la demo del buscador como primera sección después del hero. El hero DEBE tener un enlace que baje al buscador y otro que abra la demo del área de creadores; MIENTRAS una de esas demos no esté publicada, DEBE mostrar "Muy pronto" en lugar de su enlace.
 - **AC-1.3** El sistema DEBE usar español rioplatense con voseo y NO DEBE usar "chico", "pequeño" ni "bajo rendimiento" para referirse a un canal (RN-13).
 - **AC-1.4** El pie de la landing, de las demos y de la política DEBE enlazar a la política de privacidad y aclarar que Conetza es solo para mayores de 18.
-- **AC-1.5** El hero DEBE mostrar dos lados de igual peso, ver y conectar, cada uno con tres ejemplos que el visitante puede tocar: carpintería, dibujo y terror; collab, artistas y Mi camino. Cada ejemplo DEBE llevar la etiqueta "Ejemplo" y NO DEBE guardar nada ni registrar eventos.
+- **AC-1.5** El hero DEBE mostrar dos lados de igual peso, ver y conectar, cada uno con tres ejemplos que el visitante puede tocar: carpintería, dibujo y terror; collab, artistas y Mi camino. Los ejemplos DEBEN mostrarse como tarjetas de la app. Cada uno DEBE llevar la etiqueta "Ejemplo" y NO DEBE guardar nada ni registrar eventos.
 
 #### US-2 — Anotarme en la lista de espera
 
@@ -279,7 +279,10 @@ Como responsable de Conetza quiero saber cuántas visitas, búsquedas y clics ha
   - se pueden cambiar sin tocar la lógica de las pantallas;
   - todo en español;
   - nombres de canales y personas inventados, revisados a mano en Twitch antes de publicar para que no coincidan con ninguno real;
-  - miniaturas, avatares y portfolios ilustrados y propios, nunca tomados de Twitch ni fotos de personas reales;
+  - miniaturas: fotos reales con licencia libre o permiso, con su crédito y sin caras reconocibles, o ilustraciones propias;
+  - avatares: ilustrados o con la inicial, nunca la cara de una persona real;
+  - portfolios: obras de artistas con su permiso y su crédito, o ilustraciones propias;
+  - ninguna imagen tomada de Twitch, ni fotos u obras de portfolio hechas con IA;
   - incluyen al menos un stream marcado como contenido adulto, que NO DEBE aparecer en ninguna parte de la demo.
 - **NFR-8 · Twitch:** la demo NO DEBE mostrar la atribución "Datos de Twitch" ni dar a entender que los datos vienen de Twitch.
 - **NFR-9 · SEO:** la landing y la política tienen título, descripción y vista previa al compartir en redes, en español; las páginas bajo `/demo` NO DEBEN indexarse en buscadores (el buscador de ejemplo es parte de la landing y sí se indexa).

@@ -106,7 +106,7 @@ created: 2026-12-24
 
 ## Fase 4 — Páginas
 
-- [ ] **T13** — Landing: hero, botón del Discord, pie y metadata (Dieeid10/conetza-web#9)
+- [x] **T13** — Landing: hero, botón del Discord, pie y metadata (Dieeid10/conetza-web#9)
   - Área: web
   - Archivos: `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/landing/{Hero,SiteFooter,DiscordButton}.tsx`, `public/og.png`, `src/__tests__/copy.test.ts`
   - Hecho cuando: el hero sigue la propuesta F del design, con sus dos lados y el primer ejemplo de cada uno, fijo y con la etiqueta "Ejemplo", y "Muy pronto" en ambos; muestra "Anotate en la lista de espera" (primario) y, si hay `DISCORD_INVITE_URL`, el botón del Discord con "Buscá tu collab" que abre en pestaña nueva; sin la variable no aparece nada del Discord (test); el pie enlaza la política y aclara 18+; título, descripción y Open Graph en español; `copy.test.ts` falla con "chico", "pequeño", "bajo rendimiento", "like", "match" o "Datos de Twitch" como palabras completas en texto de JSX.
@@ -115,10 +115,10 @@ created: 2026-12-24
 
 - [ ] **T13b** — Landing: ejemplos interactivos del hero (Dieeid10/conetza-web#22)
   - Área: web
-  - Archivos: `src/components/landing/HeroExamples.tsx`, tests de componente
-  - Hecho cuando: cada lado del hero deja elegir entre sus tres ejemplos (carpintería, dibujo y terror; collab, artistas y Mi camino), todos con la etiqueta "Ejemplo"; "Conectar" muestra "¡Se conectaron!", "Pasar" (solo en escritorio) muestra otro perfil y "Celebrar" se marca y desmarca; todo funciona con teclado; ningún ejemplo guarda datos ni registra eventos (test); en 360 × 640 los botones de la lista de espera y del Discord siguen visibles sin scroll con cualquier ejemplo elegido.
+  - Archivos: `src/components/landing/HeroExamples.tsx`, `src/components/landing/Hero.tsx`, `public/landing/*`, tests de componente
+  - Hecho cuando: cada lado del hero deja elegir entre sus tres ejemplos (carpintería, dibujo y terror; collab, artistas y Mi camino), mostrados como las tarjetas de la propuesta G del design y todos con la etiqueta "Ejemplo"; sin foto se ve una ilustración propia, nunca "Falta foto", y las fotos usadas tienen su crédito en el pie; "Conectar" muestra "¡Se conectaron!", "Pasar" (solo en escritorio) muestra otro perfil y "Celebrar" se marca y desmarca; todo funciona con teclado; ningún ejemplo guarda datos ni registra eventos (test); en 360 × 640 los botones de la lista de espera y del Discord siguen visibles sin scroll con cualquier ejemplo elegido.
   - Depende: T13
-  - Cubre: AC-1.5, NFR-3
+  - Cubre: AC-1.5, NFR-3, NFR-7
 
 - [ ] **T14** — Página `/privacidad` (Dieeid10/conetza-web#10)
   - Área: web
@@ -159,7 +159,7 @@ created: 2026-12-24
 - [ ] **T18** — Tipos y datos ficticios del buscador
   - Área: web
   - Archivos: `src/demo/types.ts`, `src/demo/config.ts`, `src/demo/data/{streams,categories,suggestions}.ts`, `src/demo/__tests__/data-streams.test.ts`
-  - Hecho cuando: streams en vivo y fuera de línea en español con nombres inventados, al menos uno marcado como adulto y varios que cumplen los umbrales de Nuevos streamers (10 viewers, 500 seguidores, 365 días en `config.ts`); palabras vacías y sugerencias (incluidas "tutorial de dibujo digital" y "alguien jugando terror que charle tranqui"); `copy.test.ts` amplía la búsqueda de palabras prohibidas a los textos de los datos.
+  - Hecho cuando: streams en vivo y fuera de línea en español con nombres inventados, al menos uno marcado como adulto y varios que cumplen los umbrales de Nuevos streamers (10 viewers, 500 seguidores, 365 días en `config.ts`); palabras vacías y sugerencias (incluidas "tutorial de dibujo digital" y "alguien jugando terror que charle tranqui"); cada stream admite foto con texto alternativo y crédito, y un test falla si hay una foto sin crédito; `copy.test.ts` amplía la búsqueda de palabras prohibidas a los textos de los datos.
   - Depende: T13
   - Cubre: AC-1.3, NFR-7, NFR-8
 
@@ -177,10 +177,10 @@ created: 2026-12-24
   - Depende: T19
   - Cubre: AC-7.1, AC-7.2, AC-7.3
 
-- [ ] **T21** — Ilustraciones de streams y canales
+- [ ] **T21** — Imágenes de streams y canales
   - Área: web
-  - Archivos: `public/demo/streams/*.svg`, `public/demo/channels/*.svg`
-  - Hecho cuando: cada stream y canal ficticio tiene miniatura y avatar ilustrados y propios, con la paleta, distintos entre sí; ninguna imagen sale de Twitch ni muestra personas reales; todos con texto alternativo en los datos.
+  - Archivos: `public/demo/streams/*`, `src/demo/data/streams.ts`, `src/components/landing/SiteFooter.tsx` (créditos)
+  - Hecho cuando: cada stream ficticio tiene una miniatura distinta: foto con licencia verificada, crédito en el pie y sin caras reconocibles, o ilustración propia con la paleta si todavía no hay foto; ninguna imagen sale de Twitch ni es una foto hecha con IA; todas con texto alternativo en los datos.
   - Depende: T18
   - Cubre: NFR-7, NFR-3
 
@@ -189,7 +189,7 @@ created: 2026-12-24
 - [ ] **T22** — Componentes del buscador
   - Área: web
   - Archivos: `src/components/demo/{DemoBanner,SearchBar,FilterChips,StreamCard,EmptyState,Toast}.tsx`, tests de componente
-  - Hecho cuando: `StreamCard` según la guía, con chip NUEVO dentro de la tarjeta, "Fuera de línea" sin viewers ni tiempo en vivo, y sin "Datos de Twitch"; tocarla no lleva a Twitch y muestra la aclaración; `SearchBar` registra `search` solo al enviar o tocar una sugerencia; `EmptyState` con sugerencias o "quitar filtros"; `DemoBanner` con "Demo con datos de ejemplo".
+  - Hecho cuando: `StreamCard` según la guía, con chip NUEVO dentro de la tarjeta, "Fuera de línea" sin viewers ni tiempo en vivo, chat, meta o alerta de ejemplo sobre la miniatura en vivo, avatar con la inicial, y sin "Datos de Twitch"; tocarla no lleva a Twitch y muestra la aclaración; `SearchBar` registra `search` solo al enviar o tocar una sugerencia; `EmptyState` con sugerencias o "quitar filtros"; `DemoBanner` con "Demo con datos de ejemplo".
   - Depende: T5, T11, T19
   - Cubre: AC-5.1, AC-5.3, AC-5.5, AC-5.7, AC-6.1, AC-17.3, NFR-8
 
@@ -439,6 +439,6 @@ created: 2026-12-24
 | NFR-4 | T6, T11, T16 |
 | NFR-5 | T1, T2, T4, T6, T7 |
 | NFR-6 | T5 |
-| NFR-7 | T18, T19, T21, T27, T28, T31, T42 |
+| NFR-7 | T13b, T18, T19, T21, T27, T28, T31, T42 |
 | NFR-8 | T18, T22 |
 | NFR-9 | T13, T14, T32, T41 |
